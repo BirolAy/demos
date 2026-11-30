@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security rules: only load things from this site, Google Fonts, Web3Forms (form) and Google Maps (map) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+
+  <title>La Crem · Pastelería y panadería en el Actur, Zaragoza</title>
+  <meta name="description" content="La Crem, pastelería y panadería de fabricación propia en el Actur (Zaragoza). Tartas, nata, roscones, palmeras, pan de masa madre y más. Encarga tu tarta online.">
+  <meta name="theme-color" content="#2b2420">
+  <!-- TODO: remove noindex once the business approves the site -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="images/card-palmeras.webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=Yellowtail&display=swap">
+
+  <link rel="stylesheet" href="styles/base.css?v=13">
+  <link rel="stylesheet" href="styles/home.css?v=13">
+  <link rel="stylesheet" href="styles/planner.css?v=13">
+
+  <script src="scripts/config.js?v=13" defer></script>
+  <script src="scripts/shop-fill.js?v=13" defer></script>
+  <script src="scripts/mailer.js?v=13" defer></script>
+  <script src="scripts/main.js?v=13" defer></script>
+  <script src="scripts/planner.js?v=13" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ============ DRAWING SPRITE: small icons + hand-drawn line characters (used with <use href="#id">) ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <!-- Rounded line icons (24x24) -->
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M5 16c2 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 5 0M12 12V9M12 4c.9 1 1.3 1.8 0 3-1.3-1.2-.9-2 0-3z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15M4 20h16M14 12h.01"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></symbol>
+
+    <!-- Characters (80x80). Plain croissant + cupcake (no face) are reused for doodles and the badge. -->
+    <!-- Croissant: 5 puffy segments, outer ones first so the middle one sits on top -->
+    <symbol id="o-croissant" viewBox="0 0 80 80">
+      <ellipse cx="11" cy="60" rx="7" ry="10" transform="rotate(-55 11 60)"/>
+      <ellipse cx="69" cy="60" rx="7" ry="10" transform="rotate(55 69 60)"/>
+      <ellipse cx="22" cy="46" rx="11" ry="15" transform="rotate(-30 22 46)"/>
+      <ellipse cx="58" cy="46" rx="11" ry="15" transform="rotate(30 58 46)"/>
+      <ellipse cx="40" cy="38" rx="15" ry="19"/>
+      <path class="g" fill="none" d="M33 26q7-5 14 0M32 33q8-5 16 0"/>
+    </symbol>
+    <symbol id="o-cupcake" viewBox="0 0 80 80">
+      <path d="M24 46h32l-5 24H29z"/>
+      <path fill="none" d="M33 48l1 20M40 48v20M47 48l-1 20"/>
+      <path d="M22 46c-7 0-8-10 2-12-1-8 8-13 16-9 8-4 17 1 16 9 10 2 9 12 2 12z"/>
+      <circle class="g" cx="40" cy="19" r="3.5"/>
+    </symbol>
+    <!-- 1. smiling croissant -->
+    <symbol id="c-croissant" viewBox="0 0 80 80">
+      <use href="#o-croissant" width="80" height="80"/>
+      <circle class="ck" cx="31" cy="46" r="3"/><circle class="ck" cx="49" cy="46" r="3"/>
+      <circle class="eye" cx="34" cy="41" r="1.8"/><circle class="eye" cx="46" cy="41" r="1.8"/>
+      <path fill="none" d="M35 46q5 4 10 0"/>
+    </symbol>
+    <!-- 2. cupcake with little eyes -->
+    <symbol id="c-cupcake" viewBox="0 0 80 80">
+      <use href="#o-cupcake" width="80" height="80"/>
+      <circle class="eye" cx="34" cy="37" r="1.8"/><circle class="eye" cx="46" cy="37" r="1.8"/>
+      <path fill="none" d="M37 41q3 3 6 0"/>
+    </symbol>
+    <!-- 3. round bun with cheeks -->
+    <symbol id="c-bun" viewBox="0 0 80 80">
+      <path d="M14 48c0-16 12-26 26-26s26 10 26 26c0 10-8 16-26 16S14 58 14 48z"/>
+      <path class="g" fill="none" d="M30 31q10-6 20 0M33 37l2 1M40 34v2M47 37l-2 1"/>
+      <circle class="ck" cx="26" cy="52" r="3.2"/><circle class="ck" cx="54" cy="52" r="3.2"/>
+      <circle class="eye" cx="31" cy="46" r="1.9"/><circle class="eye" cx="49" cy="46" r="1.9"/>
+      <path fill="none" d="M36 51q4 4 8 0"/>
+    </symbol>
+    <!-- 4. honey jar -->
+    <symbol id="c-honey" viewBox="0 0 80 80">
+      <rect x="27" y="14" width="26" height="9" rx="3"/>
+      <path d="M24 26c0-2 1-3 3-3h26c2 0 3 1 3 3v36c0 6-4 9-9 9H33c-5 0-9-3-9-9z"/>
+      <path class="g" fill="none" d="M24 33q3 7 6 0t6 0 6 0 6 0 6 0"/>
+      <circle class="ck" cx="30" cy="53" r="3"/><circle class="ck" cx="50" cy="53" r="3"/>
+      <circle class="eye" cx="34" cy="48" r="1.8"/><circle class="eye" cx="46" cy="48" r="1.8"/>
+      <path fill="none" d="M37 54q3 3 6 0"/>
+    </symbol>
+    <!-- 5. tiny chef-hat egg -->
+    <symbol id="c-egg" viewBox="0 0 80 80">
+      <path d="M40 31c-13 0-19 16-17 26 2 11 11 15 17 15s15-4 17-15c2-10-4-26-17-26z"/>
+      <path d="M27 33c-9-2-9-17 2-17 2-7 20-7 22 0 11 0 11 15 2 17z"/>
+      <rect class="g" x="28" y="31" width="24" height="8" rx="2"/>
+      <circle class="ck" cx="29" cy="59" r="3"/><circle class="ck" cx="51" cy="59" r="3"/>
+      <circle class="eye" cx="34" cy="54" r="1.8"/><circle class="eye" cx="46" cy="54" r="1.8"/>
+      <path fill="none" d="M37 60q3 3 6 0"/>
+    </symbol>
+    <!-- 6. happy cake slice -->
+    <symbol id="c-slice" viewBox="0 0 80 80">
+      <path d="M12 62h56V38H12z"/>
+      <path class="g" fill="none" d="M12 46h56"/>
+      <path fill="none" d="M12 38q7-9 14 0t14 0 14 0 14 0"/>
+      <circle class="g" cx="40" cy="28" r="5"/>
+      <path class="g" fill="none" d="M40 23q1-5 5-6"/>
+      <path fill="none" d="M8 65h64"/>
+      <circle class="ck" cx="28" cy="57" r="3"/><circle class="ck" cx="52" cy="57" r="3"/>
+      <circle class="eye" cx="34" cy="53" r="1.8"/><circle class="eye" cx="46" cy="53" r="1.8"/>
+      <path fill="none" d="M37 56q3 3 6 0"/>
+    </symbol>
+    <!-- Doodles for the photo (line drawings): a loaf and an ensaimada spiral -->
+    <symbol id="d-bread" viewBox="0 0 120 60">
+      <path d="M10 38C6 24 20 10 40 10h44c20 0 30 14 26 28-2 10-12 14-22 14H32c-10 0-20-4-22-14z"/>
+      <path class="g" fill="none" d="M32 17l12 24M52 15l12 26M72 15l12 26"/>
+    </symbol>
+    <symbol id="d-ens" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="33"/>
+      <path fill="none" d="M40 40a4 4 0 0 1 8 0a8 8 0 0 1-16 0a12 12 0 0 1 24 0a16 16 0 0 1-32 0a20 20 0 0 1 40 0a24 24 0 0 1-48 0"/>
+      <path class="g" fill="none" d="M18 24h.01M62 24h.01M40 11h.01M66 52h.01"/>
+    </symbol>
+  </svg>
+
+  <main id="main">
+
+    <!-- ================= HERO: sign-style logo ================= -->
+    <header class="hero" id="inicio">
+      <nav class="topnav" aria-label="Secciones de la página">
+        <a class="topnav__brand" href="#inicio" aria-label="La Crem, ir al inicio">La Crem</a>
+        <ul class="topnav__list">
+          <li><a class="pill-link" href="#pedidos">Lo mejor</a></li>
+          <li><a class="pill-link" href="#encargar">Encargar</a></li>
+          <li><a class="pill-link" href="#opiniones">Opiniones</a></li>
+          <li><a class="pill-link" href="#horario">Horario</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero__inner">
+        <!-- The logo, like the shop sign: PASTELERÍA — La Crem + croissant — PANADERÍA -->
+        <h1 class="logo" aria-label="La Crem, pastelería y panadería">
+          <span class="logo__side logo__side--l" aria-hidden="true">Pastelería</span>
+          <!-- Their real logo, cut out of Birol's photo of the shop sign (transparent background) -->
+          <img class="logo__img" src="images/logo-la-crem.webp" width="380" height="262" alt="" fetchpriority="high" decoding="async">
+          <span class="logo__side logo__side--r" aria-hidden="true">Panadería</span>
+        </h1>
+        <p class="hero__tag">Fabricación propia. Pasteles, tartas y pan del día en el Actur.</p>
+        <div class="hero__actions">
+          <a class="btn btn--dark" href="#encargar">Encargar una tarta <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#horario"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Cómo llegar</a>
+        </div>
+      </div>
+
+      <!-- Three of their own pastries, floating, bleeding into the bottom of the hero -->
+      <ul class="hero__row" data-float>
+        <li class="bubble bubble--l"><img src="images/tile-glaseada.webp" width="360" height="416" alt="Tarta con cobertura de chocolate brillante, macarons y fresas" decoding="async"></li>
+        <li class="bubble bubble--m"><img src="images/card-palmeras.webp" width="640" height="480" alt="Palmeras de hojaldre bañadas en chocolate" fetchpriority="high" decoding="async"></li>
+        <li class="bubble bubble--r"><img src="images/tile-lacasitos.webp" width="360" height="540" alt="Tarta de nata con lacasitos de colores y láminas de chocolate" decoding="async"></li>
+      </ul>
+      <svg class="chr chr--bob chr--hero-a" viewBox="0 0 80 80" aria-hidden="true"><use href="#c-bun"/></svg>
+      <svg class="chr chr--bob chr--hero-b" viewBox="0 0 80 80" aria-hidden="true"><use href="#c-egg"/></svg>
+    </header>
+
+    <!-- ================= LA PRUEBA ESTÁ EN LA MASA ================= -->
+    <section class="sec proof" id="masa" aria-labelledby="masa-title">
+      <div class="wrap proof__grid">
+        <div class="proof__media" data-reveal>
+          <picture class="proof__photo">
+            <img src="images/hero-700.webp" srcset="images/hero-700.webp 700w, images/hero.webp 1100w" sizes="(max-width: 860px) 92vw, 560px" width="1100" height="1270" alt="Tarta de chocolate cubierta de virutas y azúcar glas, con una rosa de azúcar" loading="lazy" decoding="async">
+          </picture>
+          <!-- Hand-drawn line doodles on top of the photo -->
+          <svg class="doodle doodle--bread" viewBox="0 0 120 60" aria-hidden="true"><use href="#d-bread"/></svg>
+          <svg class="doodle doodle--croi" viewBox="0 0 80 80" aria-hidden="true"><use href="#o-croissant"/></svg>
+          <svg class="doodle doodle--ens" viewBox="0 0 80 80" aria-hidden="true"><use href="#d-ens"/></svg>
+          <svg class="doodle doodle--cup" viewBox="0 0 80 80" aria-hidden="true"><use href="#o-cupcake"/></svg>
+        </div>
+        <div class="proof__text" data-reveal>
+          <h2 class="title" id="masa-title">La prueba está<br>en la <em>masa</em></h2>
+          <p>En La Crem hacemos todo en casa: <strong>fabricación propia</strong> de tartas, pasteles y pan, cada día, en el barrio del Actur.</p>
+          <p>Es la tienda de la nata que todo el mundo alaba, de los roscones (también por encargo, en cantidad) y de las palmeras de chocolate. El pan es de masa madre y aguanta bien hasta el día siguiente. Y si buscas <strong>productos sin gluten</strong>, pregúntanos qué tenemos hoy en el mostrador.</p>
+          <ul class="tags" aria-label="Lo que nos define">
+            <li class="pill">Fabricación propia</li>
+            <li class="pill">Masa madre</li>
+            <li class="pill">Sin gluten</li>
+            <li class="pill">Roscones</li>
+          </ul>
+          <svg class="chr chr--bob chr--inline" viewBox="0 0 80 80" aria-hidden="true"><use href="#c-cupcake"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LO MÁS PEDIDO ================= -->
+    <section class="sec" id="pedidos" aria-labelledby="pedidos-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--line" data-reveal>
+          <h2 class="label-title" id="pedidos-title">Lo más pedido</h2>
+          <span class="gold-line" aria-hidden="true"></span>
+          <svg class="chr chr--bob chr--head" viewBox="0 0 80 80" aria-hidden="true"><use href="#c-honey"/></svg>
+        </header>
+        <ul class="products" data-products data-reveal></ul>
+      </div>
+    </section>
+
+    <!-- ================= DARK BAND: LA MAGIA DETRÁS DEL MOSTRADOR ================= -->
+    <section class="band" id="magia" aria-labelledby="magia-title">
+      <div class="wrap">
+        <h2 class="title title--light" id="magia-title" data-reveal>La <em>magia</em> detrás del mostrador</h2>
+        <p class="band__lead" data-reveal>Cintia prepara los dulces con mucho cariño y Silvia te atiende al otro lado, con una sonrisa.</p>
+        <div class="band__photos" data-reveal>
+          <figure class="band__photo">
+            <img src="images/card-roscon.webp" width="640" height="480" alt="Vitrina de La Crem con roscón, milhojas y pasteles" loading="lazy" decoding="async">
+            <figcaption class="pill pill--light">El mostrador</figcaption>
+          </figure>
+          <figure class="band__photo">
+            <img src="images/fachada.webp" width="1100" height="1364" alt="Fachada de La Crem en el Actur, con el cartel de Pastelería y Panadería y los marcos dorados" loading="lazy" decoding="async">
+            <figcaption class="pill pill--light">Calle Ildefonso Manuel Gil</figcaption>
+          </figure>
+        </div>
+        <svg class="chr chr--bob chr--band" viewBox="0 0 80 80" aria-hidden="true"><use href="#c-slice"/></svg>
+      </div>
+    </section>
+
+    <!-- ================= ENCARGA TU TARTA (planner) ================= -->
+    <section class="sec" id="encargar" aria-labelledby="encargar-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div>
+            <h2 class="title" id="encargar-title">Encarga tu <em>tarta</em></h2>
+            <p class="sec-sub">Cuatro pasos y listo. <strong>Recogida en tienda</strong> · También a domicilio, pregúntanos.</p>
+          </div>
+          <svg class="chr chr--bob chr--head" viewBox="0 0 80 80" aria-hidden="true"><use href="#c-croissant"/></svg>
+        </header>
+
+        <form class="planner" id="order-form" novalidate data-reveal>
+          <!-- Top: the 4 steps as outlined pills -->
+          <ol class="steps" aria-label="Pasos del encargo">
+            <li><button class="step" type="button" data-go="1"><span class="step__badge" data-badge="1">1</span><span class="step__name">Tarta</span></button></li>
+            <li><button class="step" type="button" data-go="2"><span class="step__badge" data-badge="2">2</span><span class="step__name">Tamaño</span></button></li>
+            <li><button class="step" type="button" data-go="3"><span class="step__badge" data-badge="3">3</span><span class="step__name">Recogida</span></button></li>
+            <li><button class="step" type="button" data-go="4"><span class="step__badge" data-badge="4">4</span><span class="step__name">Datos</span></button></li>
+          </ol>
+
+          <div class="planner__body">
+            <!-- The current step -->
+            <div class="p-main">
+              <!-- Step 1: choose the cake -->
+              <section class="pane" data-pane="1" aria-labelledby="pane1-title">
+                <h3 class="p-title" id="pane1-title" tabindex="-1">1 · Elige tarta</h3>
+                <p class="p-sub">¿Para qué ocasión es? Elige la que más se parezca; luego afinamos los detalles contigo.</p>
+                <div class="tiles" role="radiogroup" aria-label="Tipo de tarta" data-tiles></div>
+              </section>
+
+              <!-- Step 2: size + message -->
+              <section class="pane" data-pane="2" aria-labelledby="pane2-title" hidden>
+                <h3 class="p-title" id="pane2-title" tabindex="-1">2 · Tamaño</h3>
+                <p class="p-sub">¿Cuántas raciones necesitas?</p>
+                <div class="stepper" role="group" aria-label="Raciones">
+                  <button class="stepper__btn" type="button" data-qty="-1" aria-label="Una ración menos"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <output class="stepper__value" data-qty-out aria-live="polite">—</output>
+                  <button class="stepper__btn" type="button" data-qty="1" aria-label="Una ración más"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+                <p class="stepper__label">raciones</p>
+                <div class="chips" role="group" aria-label="Tamaños habituales" data-presets></div>
+                <label class="field">
+                  <span>Mensaje en la tarta <small>(opcional)</small></span>
+                  <input type="text" name="mensaje" maxlength="60" placeholder="Ej.: Felicidades, Lucía" autocomplete="off" data-msg>
+                </label>
+              </section>
+
+              <!-- Step 3: day + time -->
+              <section class="pane" data-pane="3" aria-labelledby="pane3-title" hidden>
+                <h3 class="p-title" id="pane3-title" tabindex="-1">3 · Día de recogida</h3>
+                <div class="cal">
+                  <div class="cal__head">
+                    <p class="cal__month" data-cal-title aria-live="polite">—</p>
+                    <div class="cal__nav">
+                      <button class="icon-btn" type="button" data-cal="-1" aria-label="Mes anterior"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+                      <button class="icon-btn" type="button" data-cal="1" aria-label="Mes siguiente"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+                    </div>
+                  </div>
+                  <div class="cal__card">
+                    <div class="cal__dow" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+                    <div class="cal__grid" data-cal-grid></div>
+                  </div>
+                </div>
+                <div class="times" data-times>
+                  <p class="p-sub" data-times-hint>Elige un día para ver las horas de recogida.</p>
+                </div>
+              </section>
+
+              <!-- Step 4: contact details + send -->
+              <section class="pane" data-pane="4" aria-labelledby="pane4-title" hidden>
+                <h3 class="p-title" id="pane4-title" tabindex="-1">4 · Tus datos</h3>
+                <p class="p-sub">Te llamaremos para confirmar el encargo y el precio.</p>
+                <label class="field">
+                  <span>Nombre</span>
+                  <input type="text" name="nombre" autocomplete="name" maxlength="60" data-name>
+                  <em class="field__error" data-err="name" hidden>Escribe tu nombre.</em>
+                </label>
+                <label class="field">
+                  <span>Teléfono</span>
+                  <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="600 00 00 00" data-phone>
+                  <em class="field__error" data-err="phone" hidden>Escribe un teléfono de 9 cifras.</em>
+                </label>
+                <!-- Honeypot: hidden from people, bots fill it in -->
+                <div class="hp" aria-hidden="true"><label>No rellenar <input type="text" name="botcheck" tabindex="-1" autocomplete="off" data-hp></label></div>
+                <div class="toggle">
+                  <span class="toggle__text">Acepto la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a> y que La Crem use mis datos para gestionar el encargo.</span>
+                  <label class="switch">
+                    <input type="checkbox" name="consentimiento" data-consent aria-label="Acepto la política de privacidad">
+                    <span class="switch__track"></span><span class="switch__thumb"></span>
+                  </label>
+                </div>
+                <em class="field__error" data-err="consent" hidden>Necesitamos que aceptes la privacidad para enviarlo.</em>
+                <button class="btn btn--dark btn--wide" type="submit" data-submit>Enviar encargo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <p class="form-msg" role="alert" data-form-msg hidden></p>
+              </section>
+
+              <!-- Back / next -->
+              <div class="pane-nav" data-pane-nav>
+                <button class="btn btn--ghost" type="button" data-prev>Atrás</button>
+                <button class="btn btn--dark" type="button" data-next aria-describedby="next-hint">Siguiente <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+              <p class="p-hint" id="next-hint" data-hint aria-live="polite"></p>
+
+              <!-- Shown after sending -->
+              <section class="sent" data-sent hidden aria-live="polite">
+                <span class="sent__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                <h3 class="p-title" tabindex="-1" data-sent-title>¡Encargo enviado!</h3>
+                <p data-sent-text>Gracias. Te llamaremos para confirmar los detalles.</p>
+                <pre class="sent__demo" data-sent-demo hidden></pre>
+                <button class="btn btn--ghost" type="button" data-restart>Hacer otro encargo</button>
+              </section>
+            </div>
+
+            <!-- Right: summary of what you've chosen -->
+            <aside class="p-sum" aria-label="Resumen del pedido">
+              <h3 class="p-title">Tu pedido</h3>
+              <ul class="todo">
+                <li><button class="todo__row" type="button" data-go="1"><span class="check" data-check="1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="todo__text"><b>Tarta</b><small data-sum="1">Sin elegir</small></span></button></li>
+                <li><button class="todo__row" type="button" data-go="2"><span class="check" data-check="2"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="todo__text"><b>Tamaño</b><small data-sum="2">Sin elegir</small></span></button></li>
+                <li><button class="todo__row" type="button" data-go="3"><span class="check" data-check="3"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="todo__text"><b>Recogida</b><small data-sum="3">Sin elegir</small></span></button></li>
+                <li><button class="todo__row" type="button" data-go="4"><span class="check" data-check="4"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="todo__text"><b>Tus datos</b><small data-sum="4">Sin completar</small></span></button></li>
+              </ul>
+              <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Recogida en tienda, en C. de Ildefonso Manuel Gil, 33. El precio te lo decimos al confirmar.</span></p>
+            </aside>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="sec" id="opiniones" aria-labelledby="opiniones-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--row" data-reveal>
+          <div>
+            <h2 class="title" id="opiniones-title">Lo que <em>dicen</em> de nosotros</h2>
+            <p class="sec-sub"><svg class="icon icon--fill star-inline" aria-hidden="true"><use href="#i-star"/></svg> <strong data-rating-score>4,7</strong> en Google · <span data-rating-count>118</span> reseñas</p>
+          </div>
+          <div class="carousel-nav">
+            <button class="icon-btn" type="button" data-rev="-1" aria-label="Opiniones anteriores"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+            <button class="icon-btn" type="button" data-rev="1" aria-label="Opiniones siguientes"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </header>
+        <ul class="reviews" data-reviews tabindex="0" aria-label="Opiniones de clientes, desliza para ver más" data-reveal></ul>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="cta" id="contacto" aria-labelledby="cta-title">
+      <div class="cta__text" data-reveal>
+        <h2 class="title" id="cta-title">¿Te <em>apartamos</em><br>algo?</h2>
+        <p>Cuéntanos qué te apetece y te lo dejamos listo para recoger. Tartas, roscones, pan del día&hellip; lo que haga falta.</p>
+        <div class="cta__actions">
+          <a class="btn btn--dark" href="#encargar">Encargar una tarta <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="tel:+34976000000" data-shop-href="phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> <span data-shop-text="phone">976 00 00 00</span></a>
+        </div>
+      </div>
+      <div class="cta__photo" data-reveal>
+        <img src="images/card-setas.webp" width="640" height="480" alt="Vitrina con setas de chocolate y pasteles de colores" loading="lazy" decoding="async">
+        <!-- Rotating badge: text on a circle + a gold croissant in the middle -->
+        <div class="badge" aria-hidden="true">
+          <svg class="badge__ring" viewBox="0 0 120 120"><defs><path id="badge-circle" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#badge-circle" textLength="280" lengthAdjust="spacing">FABRICACIÓN PROPIA · LA CREM · </textPath></text></svg>
+          <svg class="badge__icon chr" viewBox="0 0 80 80"><use href="#o-croissant"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HORARIO Y UBICACIÓN ================= -->
+    <section class="sec" id="horario" aria-labelledby="horario-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <div>
+            <h2 class="title" id="horario-title">Horario y <em>ubicación</em></h2>
+            <p class="sec-sub">En el barrio del Actur, en la calle Ildefonso Manuel Gil.</p>
+          </div>
+          <svg class="chr chr--bob chr--head" viewBox="0 0 80 80" aria-hidden="true"><use href="#c-bun"/></svg>
+        </header>
+        <div class="visit" data-reveal>
+          <div class="card visit__info">
+            <p class="status" data-status><i class="status__dot" aria-hidden="true"></i><span data-status-text>Comprobando horario…</span></p>
+            <ul class="hours" data-shop-hours></ul>
+            <address>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span data-shop-text="address">C. de Ildefonso Manuel Gil, 33, 50018 Zaragoza</span>
+            </address>
+            <ul class="facts">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span><strong>Punto Pickup (SEUR / TIPSA):</strong> recoge o deja aquí tus paquetes.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg><span><strong>¿Escalón en la puerta?</strong> Si no puedes entrar o vienes con tu perro, te sacamos el pedido a la puerta. Solo avísanos.</span></li>
+            </ul>
+            <div class="visit__actions">
+              <a class="btn btn--dark" href="#" data-shop-href="maps" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Abrir en Google Maps</a>
+              <a class="btn btn--ghost" href="tel:+34976000000" data-shop-href="phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> <span data-shop-text="phone">976 00 00 00</span></a>
+            </div>
+          </div>
+          <div class="card visit__map" data-map>
+            <div class="map-placeholder">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <p>El mapa de Google se carga solo si tú quieres, para respetar tu privacidad.</p>
+              <button class="btn btn--ghost" type="button" data-map-load>Cargar mapa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <p class="footer__brand">La Crem</p>
+      <p class="footer__line">Pastelería · Panadería · C. de Ildefonso Manuel Gil, 33 · Actur, Zaragoza</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html#aviso-legal">Aviso legal</a>
+        <a href="legal.html#privacidad">Privacidad</a>
+        <a href="legal.html#cookies">Cookies</a>
+      </nav>
+      <p class="footer__copy">© <span data-year>2026</span> La Crem · Zaragoza</p>
+    </footer>
+  </main>
+</body>
+</html>
