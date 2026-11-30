@@ -1,0 +1,160 @@
+/* =============================================================
+   planner.css — the "Encarga tu tarta" planner.
+   One cream card with a thin double gold frame (like the shop
+   window). Top: 4 outlined step pills. Left: the current step.
+   Right: "Tu pedido" summary with check circles.
+   ============================================================= */
+
+.planner {
+  padding: clamp(16px, 3vw, 32px);
+  background: var(--panel); border: var(--hair); border-radius: 30px;
+  box-shadow: inset 0 0 0 5px var(--panel), inset 0 0 0 6.5px rgba(184, 151, 90, 0.5), 0 22px 44px -30px rgba(43, 36, 32, 0.55);
+}
+.p-sub { margin-top: 6px; color: var(--ink-soft); font-size: 0.95rem; }
+.p-title { font: 600 1.6rem/1.1 var(--serif); }
+.p-title:focus { outline: none; }
+
+/* ---------- Top: step pills ---------- */
+.steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 4px 0 8px; }
+.step {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 8px;
+  border: 1.5px solid rgba(184, 151, 90, 0.55); border-radius: 999px; font-weight: 600; font-size: 0.85rem; color: var(--ink-soft);
+  transition: transform 0.5s var(--spring), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.step:active { transform: scale(0.95); transition-duration: 0.1s; }
+.step__badge { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--gold); font-size: 0.78rem; font-weight: 700; color: var(--ink); transition: background-color 0.25s ease, color 0.25s ease; }
+.step__badge .icon { width: 15px; height: 15px; stroke-width: 2.6; }
+.step.is-current { background: var(--cream); border-color: var(--gold); color: var(--ink); }
+.step.is-done .step__badge { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+@media (hover: hover) { .step:hover { background: rgba(201, 168, 106, 0.2); } }
+
+.planner__body { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: clamp(20px, 3vw, 40px); margin-top: 18px; }
+
+/* ---------- Left: panes ---------- */
+.p-main { min-height: 420px; }
+.pane.enter { animation: pane-in-next 0.4s var(--ease) both; }
+.pane.enter[data-dir="prev"] { animation-name: pane-in-prev; }
+@keyframes pane-in-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes pane-in-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.pane-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+.pane-nav .btn { min-width: 120px; }
+.p-hint { margin-top: 10px; text-align: right; color: var(--ink-soft); font-size: 0.85rem; min-height: 1.4em; }
+.field input[aria-invalid="true"] { border-color: var(--error); }
+
+/* Step 1: cake tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px; margin-top: 18px; }
+.tile { position: relative; display: block; border-radius: 20px; overflow: hidden; background: var(--panel); border: 1.5px solid rgba(184, 151, 90, 0.55); cursor: pointer; transition: transform 0.5s var(--spring); }
+.tile:active { transform: scale(0.96); transition-duration: 0.1s; }
+.tile input { position: absolute; inset: 0; z-index: 2; margin: 0; opacity: 0; cursor: pointer; }
+.tile img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; } /* height:auto lets aspect-ratio win over the height attribute */
+.tile__name { display: block; padding: 10px 12px 12px; font-weight: 600; font-size: 0.85rem; line-height: 1.25; }
+.tile__frame { position: absolute; inset: 0; border: 3px solid transparent; border-radius: 20px; pointer-events: none; transition: border-color 0.25s ease; }
+.tile__tick { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--panel); transform: scale(0); transition: transform 0.45s var(--spring); }
+.tile__tick .icon { width: 15px; height: 15px; stroke-width: 2.6; }
+.tile input:checked ~ .tile__frame { border-color: var(--gold); }
+.tile input:checked ~ .tile__tick { transform: scale(1); }
+.tile input:focus-visible ~ .tile__frame { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+
+/* Step 2: stepper + chips */
+.stepper { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 34px); margin-top: 22px; }
+.stepper__btn { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--panel); border: var(--hair); transition: transform 0.5s var(--spring), background-color 0.25s ease; }
+.stepper__btn:active { transform: scale(0.9); transition-duration: 0.1s; }
+.stepper__btn .icon { width: 26px; height: 26px; }
+@media (hover: hover) { .stepper__btn:hover { background: var(--cream); } }
+.stepper__value { min-width: 2.2ch; text-align: center; font: 600 4.2rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+.stepper__label { margin-top: 4px; text-align: center; color: var(--ink-soft); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.pick {
+  min-height: 44px; min-width: 56px; padding: 0 18px; border-radius: 999px; background: var(--panel); border: var(--hair);
+  font-weight: 600; font-size: 0.9rem; color: var(--ink);
+  transition: transform 0.5s var(--spring), background-color 0.25s ease, color 0.25s ease;
+}
+.pick:active { transform: scale(0.94); transition-duration: 0.1s; }
+.pick.is-selected { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+@media (hover: hover) { .pick:not(.is-selected):hover { background: var(--cream); } }
+
+/* Form fields */
+.field { display: block; margin-top: 18px; }
+.field > span { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.88rem; }
+.field small { font-weight: 400; color: var(--ink-soft); }
+.field input {
+  width: 100%; min-height: 50px; padding: 0 16px; border-radius: 16px; background: #fbf6ea; border: 1.5px solid rgba(184, 151, 90, 0.6);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+}
+.field input:focus { outline: none; background: #fff; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201, 168, 106, 0.35); }
+.field input::placeholder { color: #6f6358; }
+.field.has-error input { border-color: var(--error); }
+.field__error { display: block; margin-top: 6px; color: var(--error); font-size: 0.85rem; font-style: normal; font-weight: 600; }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; padding: 10px 6px 10px 16px; border-radius: 18px; background: #fbf6ea; border: 1.5px solid rgba(184, 151, 90, 0.45); }
+.toggle__text { font-size: 0.86rem; color: var(--ink-soft); }
+.toggle__text a { font-weight: 700; color: var(--ink); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-msg { margin-top: 12px; color: var(--error); font-weight: 600; font-size: 0.92rem; }
+
+/* Step 3: calendar (selected day = espresso) */
+.cal { margin-top: 14px; }
+.cal__head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; }
+.cal__month { font: 600 1.25rem/1 var(--serif); }
+.cal__month::first-letter { text-transform: uppercase; } /* "Noviembre de 2026", not "Noviembre De 2026" */
+.cal__nav { display: flex; gap: 8px; }
+.cal__card { padding: 12px 10px 10px; border-radius: 22px; background: #fbf6ea; border: 1.5px solid rgba(184, 151, 90, 0.45); }
+.cal__dow { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; color: var(--ink-soft); font-size: 0.78rem; font-weight: 700; padding-bottom: 6px; }
+.cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.day {
+  display: grid; place-items: center; aspect-ratio: 1; min-height: 44px; border: 0; border-radius: 50%; background: transparent;
+  font-weight: 600; font-size: 0.95rem; color: var(--ink); font-variant-numeric: tabular-nums;
+  transition: transform 0.5s var(--spring), background-color 0.2s ease, color 0.2s ease;
+}
+.day:active { transform: scale(0.88); transition-duration: 0.1s; }
+.day.is-out { color: #8d8074; opacity: 0.55; }
+.day[disabled] { color: #8d8074; opacity: 0.4; pointer-events: none; }
+.day.is-today { box-shadow: inset 0 0 0 1.5px var(--gold); }
+.day.is-selected { background: var(--ink); color: var(--panel); box-shadow: 0 6px 12px -6px rgba(43, 36, 32, 0.6); }
+@media (hover: hover) { .day:not(.is-selected):hover { background: rgba(201, 168, 106, 0.28); } }
+.times { margin-top: 20px; }
+.times__group { margin-top: 12px; animation: rise 0.4s var(--ease) both; }
+.times__group h4 { margin: 0 0 8px 4px; font-size: 0.75rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.12em; text-transform: uppercase; }
+.times__chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.times__chips .pick { padding: 0 8px; font-variant-numeric: tabular-nums; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* After sending */
+.sent { text-align: center; padding: 20px 0 6px; }
+.sent__icon { display: inline-grid; place-items: center; width: 68px; height: 68px; margin-bottom: 14px; border-radius: 50%; background: var(--ink); color: var(--panel); box-shadow: 0 0 0 4px var(--panel), 0 0 0 5.5px var(--gold); animation: pop 0.5s var(--spring) both; }
+.sent__icon .icon { width: 32px; height: 32px; stroke-width: 2.4; }
+.sent p { max-width: 42ch; margin: 8px auto 18px; color: var(--ink-soft); }
+.sent__demo { margin: 0 0 18px; padding: 16px; text-align: left; white-space: pre-wrap; background: #fbf6ea; border: 1.5px dashed var(--gold); border-radius: 18px; font: 0.85rem/1.55 var(--sans); max-height: 260px; overflow: auto; }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Right: summary ---------- */
+.p-sum { padding-left: clamp(16px, 2.4vw, 32px); border-left: 1.5px dashed rgba(184, 151, 90, 0.7); }
+.todo { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
+.todo__row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 8px 10px; text-align: left; border-radius: 16px; transition: background-color 0.25s ease, transform 0.5s var(--spring); }
+.todo__row:active { transform: scale(0.97); transition-duration: 0.1s; }
+.todo__row.is-current { background: var(--cream); }
+@media (hover: hover) { .todo__row:hover { background: var(--cream); } }
+.todo__text { min-width: 0; }
+.todo__text b { display: block; font-size: 0.95rem; }
+.todo__text small { display: block; color: var(--ink-soft); font-size: 0.84rem; line-height: 1.35; overflow-wrap: anywhere; }
+/* check circle: fills with espresso + a springy pop when the step is done */
+.check { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--panel); transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.5s var(--spring); }
+.check .icon { width: 16px; height: 16px; stroke-width: 2.8; opacity: 0; transition: opacity 0.2s ease; }
+.check.is-done { background: var(--ink); border-color: var(--ink); transform: scale(1.08); }
+.check.is-done .icon { opacity: 1; }
+.note { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: var(--cream); color: var(--ink-soft); font-size: 0.84rem; line-height: 1.45; }
+.note .icon { width: 18px; height: 18px; margin-top: 1px; color: var(--gold-text); }
+
+@media (max-width: 860px) {
+  .planner__body { grid-template-columns: 1fr; }
+  .p-sum { padding: 18px 0 0; border-left: 0; border-top: 1.5px dashed rgba(184, 151, 90, 0.7); }
+  .p-main { min-height: 0; }
+}
+@media (max-width: 560px) {
+  /* on phones only the current step shows its name, so the 4 pills fit on one line */
+  .step { padding-right: 8px; }
+  .step__name { display: none; }
+  .step.is-current { padding-right: 16px; }
+  .step.is-current .step__name { display: inline; }
+  .pane-nav .btn { min-width: 0; flex: 1; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+}

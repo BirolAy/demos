@@ -1,0 +1,183 @@
+/* =============================================================
+   home.css — the sections of the home page, in order:
+   hero (sign-style logo + floating pastries) · "la masa" with
+   line doodles · lo más pedido cards · dark espresso band ·
+   reviews carousel · final call-to-action with rotating badge ·
+   opening hours and map.
+   ============================================================= */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center;
+  min-height: min(100svh, 1000px); padding-top: 12px;
+  border-bottom: var(--hair);
+}
+.topnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(1180px, 100% - 32px); }
+.topnav__brand { font: 1.9rem/1 var(--script); text-decoration: none; }
+.topnav__list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.hero__inner { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(1180px, 100% - 32px); padding-block: clamp(10px, 3vh, 36px); text-align: center; }
+
+/* The logo, like the sign: PASTELERÍA — La Crem + croissant — PANADERÍA */
+.logo { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3.4vw, 56px); font-size: clamp(4.2rem, min(15vw, 19vh), 13rem); font-weight: 400; }
+.logo__side { font: 700 clamp(0.85rem, 1.9vw, 1.7rem)/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.logo__side--l { align-self: flex-end; margin-bottom: 0.35em; }
+.logo__side--r { align-self: flex-start; margin-top: 0.5em; }
+.logo__mark { display: flex; align-items: center; gap: 0.04em; }
+.logo__script { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--script); line-height: 0.78; }
+.logo__la { margin-left: 0.5em; font-size: 0.42em; line-height: 1; }
+.logo__crem { font-size: 1em; }
+.logo__croi { width: 0.82em; height: 0.76em; stroke-width: 2.4; }
+/* The real logo image: sized by the screen height so it fits the short laptop too */
+.logo__img { height: clamp(140px, 30svh, 300px); width: auto; }
+@media (max-width: 760px) { .logo__img { height: clamp(120px, 38vw, 190px); } }
+
+.hero__tag { max-width: 36ch; margin-top: clamp(10px, 2vh, 22px); font-size: clamp(0.98rem, 1.6vw, 1.18rem); font-weight: 500; color: var(--ink-soft); }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(16px, 3vh, 28px); }
+
+/* Three pastries in rings, bleeding into the bottom edge of the hero */
+.hero__row { --c: clamp(150px, 27vh, 340px); display: flex; align-items: flex-end; justify-content: center; gap: clamp(14px, 4vw, 72px); margin: 0 0 calc(var(--c) * -0.3); }
+.bubble { width: var(--c); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 5px solid var(--panel); box-shadow: 0 0 0 1.5px var(--gold), 0 14px 22px -16px rgba(43, 36, 32, 0.5); background: var(--cream); }
+.bubble--m { width: calc(var(--c) * 1.22); }
+.bubble img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero__row.in-view .bubble { animation: float 6s ease-in-out infinite; }
+  .hero__row.in-view .bubble--m { animation-duration: 7s; animation-delay: -2s; }
+  .hero__row.in-view .bubble--r { animation-duration: 6.5s; animation-delay: -4s; }
+}
+.chr--hero-a, .chr--hero-b { display: none; position: absolute; width: 74px; height: 74px; }
+@media (min-width: 1100px) {
+  .chr--hero-a, .chr--hero-b { display: block; }
+  .chr--hero-a { left: clamp(16px, 5vw, 110px); top: 52%; }
+  .chr--hero-b { right: clamp(16px, 5vw, 110px); top: 46%; }
+}
+
+/* ---------- La prueba está en la masa ---------- */
+.proof__grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+.proof__media { position: relative; }
+.proof__photo { display: block; aspect-ratio: 5 / 4; border-radius: 30px; overflow: hidden; border: var(--hair); box-shadow: 0 0 0 6px var(--panel), 0 0 0 7.5px rgba(184, 151, 90, 0.55); }
+.proof__photo img { width: 100%; height: 100%; object-fit: cover; }
+.doodle { position: absolute; height: auto; }
+.doodle--bread { width: 34%; left: -5%; top: -9%; transform: rotate(-12deg); }
+.doodle--croi { width: 34%; left: 22%; bottom: -10%; transform: rotate(6deg); stroke-width: 2.4; }
+.doodle--ens { width: 22%; right: -3%; bottom: 6%; }
+.doodle--cup { width: 20%; right: 14%; top: -11%; transform: rotate(10deg); }
+.proof__text { position: relative; }
+.proof__text p { margin-top: 16px; color: var(--ink-soft); max-width: 52ch; }
+.proof__text .title + p { margin-top: 22px; }
+.proof__text strong { color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chr--inline { position: absolute; right: 0; top: -44px; }
+
+/* ---------- Lo más pedido ---------- */
+.sec-head--line { align-items: center; }
+.gold-line { flex: 1; height: 1.5px; background: var(--gold); border-radius: 2px; }
+.products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 28px); }
+.product { display: flex; flex-direction: column; text-align: center; }
+.product__media { position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; background: linear-gradient(#f7efdd, #ecdfc2); border: var(--hair); transition: transform 0.5s var(--spring); }
+.product__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--spring); }
+/* a thin gold frame just inside the edge (like the shop's gold window frames) */
+.product__media::after { content: ""; position: absolute; inset: 8px; border-radius: 20px; border: 1px solid rgba(201, 168, 106, 0.85); pointer-events: none; }
+@media (hover: hover) { .product:hover .product__media img { transform: scale(1.05); } }
+@media (hover: hover) { .product:hover .product__media { transform: translateY(-5px); } }
+.product .pill { align-self: center; margin-top: 18px; }
+.product__quote { margin-top: 12px; font: italic 500 clamp(1.05rem, 1.6vw, 1.3rem)/1.25 var(--serif); }
+.product__who { margin-top: 6px; font-size: 0.78rem; color: var(--ink-soft); }
+.product__link { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--gold-text); }
+.product__link .icon { width: 16px; height: 16px; transition: transform 0.4s var(--spring); }
+@media (hover: hover) { .product__link:hover .icon { transform: translateX(4px); } }
+
+/* ---------- Dark espresso band ---------- */
+.band { padding-block: clamp(52px, 8vw, 96px); background: var(--ink); color: var(--panel); box-shadow: inset 0 1.5px 0 var(--gold), inset 0 -1.5px 0 var(--gold); }
+.band .wrap { position: relative; text-align: center; }
+.band__lead { max-width: 52ch; margin: 16px auto 0; color: #e6dccb; }
+.band__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin-top: clamp(24px, 4vw, 40px); }
+.band__photo { position: relative; aspect-ratio: 1; border-radius: 28px; overflow: hidden; border: 1.5px solid var(--gold); }
+.band__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+.band__photo:first-child img { object-position: 50% 50%; }
+.band__photo .pill { position: absolute; left: 14px; bottom: 14px; }
+.chr--band { display: none; position: absolute; right: 0; top: -6px; width: 76px; height: 76px; }
+@media (min-width: 1000px) { .chr--band { display: block; } }
+
+/* ---------- Reviews carousel ---------- */
+.sec-head--row .carousel-nav { display: flex; gap: 8px; }
+.reviews { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 22px; scrollbar-width: none; outline-offset: 4px; }
+.reviews::-webkit-scrollbar { display: none; }
+.review { flex: 0 0 min(380px, 84%); display: flex; flex-direction: column; gap: 14px; padding: 24px; scroll-snap-align: start; background: var(--panel); border: var(--hair); border-radius: 26px; }
+.review__stars { display: flex; gap: 3px; color: var(--gold); }
+.review__stars .icon { width: 18px; height: 18px; }
+.review blockquote { flex: 1; font: 500 1.12rem/1.4 var(--serif); }
+.review__who { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 0.9rem; }
+.review__who small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.78rem; }
+.review__avatar { display: grid; place-items: center; width: 40px; height: 40px; border: var(--hair); border-radius: 50%; font: 600 1.15rem/1 var(--serif); }
+
+/* ---------- Final call-to-action with the rotating badge ---------- */
+.cta { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; background: var(--panel); border-block: var(--hair); }
+.cta__text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(40px, 7vw, 96px) clamp(20px, 6vw, 96px); }
+.cta__text p { margin-top: 18px; max-width: 44ch; color: var(--ink-soft); }
+.cta__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.cta__photo { position: relative; min-height: 360px; }
+.cta__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.badge { position: absolute; left: 0; top: 50%; z-index: 2; width: clamp(112px, 12vw, 160px); aspect-ratio: 1; border-radius: 50%; background: var(--panel); border: var(--hair); box-shadow: 0 0 0 5px var(--panel), 0 0 0 6.5px rgba(184, 151, 90, 0.55); transform: translate(-50%, -50%); }
+.badge__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.badge__ring text { font: 600 10.5px var(--sans); letter-spacing: 0.1em; fill: var(--ink); }
+.badge__icon.chr { position: absolute; left: 29%; top: 29%; width: 42%; height: 42%; stroke: var(--gold); fill: var(--panel); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .badge.in-view .badge__ring { animation: spin 22s linear infinite; } /* JS adds .in-view only while on screen */
+}
+
+/* ---------- Horario y ubicación ---------- */
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 28px); }
+.visit__info { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.hours { width: 100%; }
+.hours li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-bottom: 1px dashed rgba(184, 151, 90, 0.6); font-size: 0.93rem; }
+.hours li span:last-child { font-variant-numeric: tabular-nums; text-align: right; }
+.hours li.is-today { border-radius: 12px; border-bottom-color: transparent; background: var(--cream); font-weight: 700; }
+.visit address { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+.visit address .icon, .facts .icon { margin-top: 2px; color: var(--gold-text); }
+.facts { display: grid; gap: 12px; font-size: 0.9rem; color: var(--ink-soft); }
+.facts li { display: flex; gap: 10px; align-items: flex-start; }
+.facts strong { color: var(--ink); }
+.visit__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.visit__map { display: grid; place-items: center; min-height: 340px; padding: 0; overflow: hidden; }
+.visit__map iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
+.map-placeholder { display: grid; justify-items: center; gap: 14px; padding: 28px; text-align: center; color: var(--ink-soft); }
+.map-placeholder .icon { width: 34px; height: 34px; color: var(--gold-text); }
+.map-placeholder p { max-width: 32ch; font-size: 0.92rem; }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 900px) {
+  .proof__grid, .visit { grid-template-columns: 1fr; }
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cta { grid-template-columns: 1fr; }
+  .cta__photo { min-height: 300px; }
+  .badge { left: auto; right: 22px; top: 0; transform: translateY(-50%); }
+  .chr--inline { top: -48px; }
+}
+@media (max-width: 700px) {
+  /* hero: PASTELERÍA above, logo, PANADERÍA below */
+  .topnav__brand { display: none; }
+  .topnav { justify-content: center; }
+  .topnav__list { justify-content: center; }
+  /* one single row of 4 pills on a 375 px phone */
+  .topnav__list { flex-wrap: nowrap; gap: 4px; }
+  .pill-link { padding: 0 11px; font-size: 0.8rem; letter-spacing: 0; }
+  .logo { flex-direction: column; gap: 6px; font-size: clamp(4rem, min(22vw, 19vh), 7rem); }
+  .logo__side { font-size: 0.9rem; letter-spacing: 0.22em; }
+  .logo__side--l, .logo__side--r { align-self: center; margin: 0; }
+  .logo__side--r { order: 3; }
+  .hero__row { --c: 28vw; gap: 2vw; }
+  .bubble { border-width: 4px; }
+  .doodle--bread { left: -3%; }
+  .chr--head { width: 52px; height: 52px; }
+  .band__photo { aspect-ratio: 3 / 4; border-radius: 22px; }
+  .band__photo .pill { left: 8px; right: 8px; bottom: 8px; justify-content: center; text-align: center; font-size: 0.75rem; letter-spacing: 0.04em; line-height: 1.15; padding: 6px 8px; min-height: 36px; }
+}
+@media (max-width: 460px) {
+  .products { gap: 12px; }
+  .product__media { border-radius: 20px; }
+  .product .pill { padding: 0 12px; letter-spacing: 0.06em; }
+  .product__quote { font-size: 1rem; }
+}

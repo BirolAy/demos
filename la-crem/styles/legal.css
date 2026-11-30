@@ -1,0 +1,25 @@
+/* =============================================================
+   legal.css — styles for legal.html (aviso legal, privacidad, cookies).
+   Re-uses the wood background, cards and buttons from base.css.
+   ============================================================= */
+
+.legal-page { max-width: 860px; margin: 0 auto; padding: 16px 16px 56px; }
+.legal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.legal-top__brand { font: 2rem/1 var(--script); text-decoration: none; }
+.legal-page h1 { font: 600 clamp(2.4rem, 5vw, 3.4rem)/1.05 var(--serif); }
+.legal-page .lead { margin-top: 8px; color: var(--ink-soft); }
+.legal-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
+.legal-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--panel); border: var(--hair); font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: transform 0.5s var(--spring), background-color 0.25s ease; }
+.legal-toc a:active { transform: scale(0.96); transition-duration: 0.1s; }
+@media (hover: hover) { .legal-toc a:hover { background: var(--cream); } }
+.prose h2 { margin-top: 34px; font: 600 1.9rem/1.1 var(--serif); scroll-margin-top: 16px; }
+.prose section:first-of-type h2 { margin-top: 18px; }
+.prose h3 { margin-top: 22px; font-size: 1rem; font-weight: 700; }
+.prose p, .prose li { color: var(--ink-soft); }
+.prose p { margin-top: 10px; }
+.prose ul { margin: 10px 0 0; padding-left: 1.2em; list-style: disc; }
+.prose li { margin-top: 6px; }
+.prose a { font-weight: 700; color: var(--ink); }
+.notice { display: flex; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--cream); color: var(--ink-soft); font-size: 0.92rem; }
+.placeholder { padding: 1px 6px; border-radius: 6px; background: #f6e3c8; color: #7a3d12; font-weight: 700; }
+.legal-page .footer { background: transparent; border-top: 0; padding-bottom: 24px; }
