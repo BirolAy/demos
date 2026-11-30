@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+
+  <title>Sobre nosotros · Mario &amp; Javi, peluquería en Zaragoza</title>
+  <meta name="description" content="Conoce a Mario y Javi, tu peluquería y barbería en C. de Averroes 14, Zaragoza. Nuestro equipo, nuestro local y nuestras tarifas.">
+  <meta name="theme-color" content="#0d0d0d">
+  <!-- TODO: remove this line once Mario &amp; Javi approve the site, so Google can list it -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Sobre nosotros · Mario &amp; Javi">
+  <meta property="og:image" content="images/fachada.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&family=Bebas+Neue&family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles/base.css?v=17">
+  <link rel="stylesheet" href="styles/nav.css?v=17">
+  <link rel="stylesheet" href="styles/pages.css?v=17">
+
+  <script src="scripts/config.js?v=17" defer></script>
+  <script src="scripts/nav.js?v=17" defer></script>
+  <script src="scripts/pages.js?v=17" defer></script>
+  <script src="scripts/effects.js?v=17" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar" data-topbar>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span class="pole" aria-hidden="true">
+        <span class="pole__globe"></span>
+        <span class="pole__collar"></span>
+        <span class="pole__glass"><span class="pole__stripes"></span></span>
+        <span class="pole__collar pole__collar--bottom"></span>
+      </span>
+      <span class="menu-btn__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="topbar__links" aria-label="Principal">
+      <a href="index.html">inicio</a>
+      <a href="sobre-nosotros.html" aria-current="page">nosotros</a>
+      <a href="index.html#clientes">clientes</a>
+      <a href="index.html#reservar">reservar</a>
+      <a href="contacto.html">contacto</a>
+    </nav>
+    <a class="topbar__phone" href="tel:+34976000000" data-shop-href="phone" aria-label="Llamar a la peluquería">
+      <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg>
+      <span data-shop-text="phone">976 00 00 00</span>
+    </a>
+  </header>
+
+  <!-- ================= SLIDE-OUT MENU ================= -->
+  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+  <aside class="drawer box box--dark" id="menu" aria-label="Menú principal" inert>
+    <div class="drawer__head">
+      <span class="drawer__brand">
+        <span class="pole" aria-hidden="true">
+          <span class="pole__globe"></span>
+          <span class="pole__collar"></span>
+          <span class="pole__glass"><span class="pole__stripes"></span></span>
+          <span class="pole__collar pole__collar--bottom"></span>
+        </span>
+        Mario &amp; Javi
+      </span>
+      <button class="drawer__close" type="button" aria-label="Cerrar menú" data-drawer-close>
+        <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Menú">
+      <ol class="drawer__links">
+        <li><a href="index.html"><span>01</span>Inicio</a></li>
+        <li><a href="sobre-nosotros.html" aria-current="page"><span>02</span>Sobre nosotros</a></li>
+        <li><a href="index.html#clientes"><span>03</span>Clientes</a></li>
+        <li><a href="index.html#reservar"><span>04</span>Reservar cita</a></li>
+        <li><a href="contacto.html"><span>05</span>Contacto</a></li>
+        <li><a href="legal.html"><span>06</span>Legal</a></li>
+      </ol>
+    </nav>
+    <a class="btn btn--yellow" href="index.html#reservar">
+      Reservar cita <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-arrow"/></svg>
+    </a>
+    <div class="checker checker--sm" aria-hidden="true"></div>
+    <ul class="drawer__info">
+      <li><a href="tel:+34976000000" data-shop-href="phone"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg><span data-shop-text="phone">976 00 00 00</span></a></li>
+      <li><a href="#" data-shop-href="maps" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-pin"/></svg><span data-shop-text="address">C. de Averroes, 14, 50018 Zaragoza</span></a></li>
+      <li><a href="#" data-shop-href="facebook" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-facebook"/></svg>Facebook</a></li>
+    </ul>
+  </aside>
+
+  <main id="main">
+    <!-- ================= PAGE HEADER ================= -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="page-hero__ghost" aria-hidden="true">NOSOTROS</p>
+      <div class="container">
+        <h1 class="page-hero__title" id="page-title">Sobre nosotros</h1>
+        <div class="checker" aria-hidden="true"></div>
+        <p class="page-hero__text">Dos barberos, un local en la calle Averroes y una idea muy sencilla: que salgas de aquí mejor de lo que entraste.</p>
+      </div>
+    </section>
+
+    <div class="checker checker--lg" aria-hidden="true"></div>
+
+    <!-- ================= OUR STORY ================= -->
+    <section class="section section--paper" aria-labelledby="story-title">
+      <div class="container split">
+        <div class="box reveal">
+          <p class="eyebrow">Nuestra historia </p>
+          <h2 id="story-title">La peluquería del barrio</h2>
+          <!-- TODO: ask Mario & Javi for their real story (when they opened, how they started…) and replace these paragraphs -->
+          <p>Mario &amp; Javi es una peluquería y barbería en la calle Averroes de Zaragoza. Cortamos el pelo a pequeños y mayores, arreglamos barbas y hacemos afeitados, con el oficio de siempre y un estilo actual.</p>
+          <p>Lo que más repiten nuestros clientes es que somos rápidos, cercanos y profesionales. Eso es justo lo que queremos ser: un sitio donde estés a gusto, salgas bien arreglado y quieras volver.</p>
+          <p>Y el local lo dice todo: amarillo, blanco y negro, suelo de ajedrez y una pared llena de matrículas de todo el mundo.</p>
+          <p class="box__actions">
+            <a class="btn btn--dark" href="index.html#reservar">Reservar cita <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-arrow"/></svg></a>
+          </p>
+        </div>
+        <figure class="box photo photo--tall reveal">
+          <img src="images/fachada.jpg" alt="Fachada negra de la peluquería Mario &amp; Javi con su poste de barbero y una bicicleta clásica delante" width="900" height="1200" loading="lazy">
+          <figcaption>Nuestra fachada en C. de Averroes, 14</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="checker checker--lg" aria-hidden="true"></div>
+
+    <!-- ================= TEAM ================= -->
+    <section class="section section--yellow" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">El equipo </p>
+          <h2 class="section-title" id="team-title">Mario &amp; Javi</h2>
+          <p class="lead">Elige con quién quieres tu cita.</p>
+        </div>
+        <div class="team">
+          <article class="box box--hover member reveal">
+            <!-- TODO: swap the letter for a photo: <img class="member__portrait" src="images/mario.webp" alt="Mario"> -->
+            <div class="member__portrait" aria-hidden="true">M</div>
+            <h3 class="member__name">Mario</h3>
+            <p class="member__role">Barbero</p>
+            <a class="btn btn--dark" href="index.html?barbero=Mario#reservar">Reservar con Mario</a>
+          </article>
+          <article class="box box--dark box--hover member reveal">
+            <!-- TODO: swap the letter for a photo: <img class="member__portrait" src="images/javi.webp" alt="Javi"> -->
+            <div class="member__portrait" aria-hidden="true">J</div>
+            <h3 class="member__name">Javi</h3>
+            <p class="member__role">Barbero</p>
+            <a class="btn btn--yellow" href="index.html?barbero=Javi#reservar">Reservar con Javi</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="checker checker--lg" aria-hidden="true"></div>
+
+    <!-- ================= THE SHOP ================= -->
+    <section class="section section--black" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">El local </p>
+          <h2 class="section-title" id="shop-title">Ven a conocernos</h2>
+        </div>
+        <div class="gallery">
+          <figure class="box box--dark photo reveal">
+            <img src="images/interior.jpg" alt="Zona de lavado con dos lavacabezas negros y un mural con los barrios y el skyline de Zaragoza" width="900" height="1200" loading="lazy">
+            <figcaption>Lavacabezas con Zaragoza en la pared</figcaption>
+          </figure>
+          <figure class="box box--dark photo reveal">
+            <img src="images/pared-matriculas.jpg" alt="Pared amarilla llena de matrículas de ciudades de todo el mundo" width="1200" height="675" loading="lazy">
+            <figcaption>Nuestra pared de matrículas de todo el mundo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICES + CTA ================= -->
+    <section class="section section--paper" aria-labelledby="prices-title">
+      <div class="container stack">
+        <div class="box box--dark reveal">
+          <p class="eyebrow">Tarifas </p>
+          <h2 id="prices-title">Precios</h2>
+          <!-- Filled from SHOP.services in config.js — TODO: confirm prices with the shop -->
+          <ul class="prices" data-prices></ul>
+          <p class="prices__note">Precios con IVA incluido.</p>
+        </div>
+
+        <div class="box box--yellow cta-band reveal" data-liquid>
+          <div class="liquid" aria-hidden="true"><div class="liquid__goo"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div>
+            <h2 class="section-title">¿Te esperamos?</h2>
+            <p class="lead">Reserva online en un minuto o llámanos.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--dark" href="index.html#reservar">Reservar cita <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="tel:+34976000000" data-shop-href="phone"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg> Llamar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SVG "goo" filter for the liquid cursor -->
+  <svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="checker checker--lg" aria-hidden="true"></div>
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Mario &amp; Javi</p>
+        <p class="footer__tag">Cortes · Afeitados · Peluquería · Barbas</p>
+      </div>
+      <div>
+        <h3>Visítanos</h3>
+        <address>C. de Averroes, 14<br>50018 Zaragoza</address>
+        <a href="#" data-shop-href="maps" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
+      </div>
+      <div>
+        <h3>Horario</h3>
+        <ul class="footer__hours" data-shop-hours>
+          <li><span>Lunes – Miércoles</span><span>09:20–13:00 · 15:45–20:00</span></li>
+          <li><span>Jueves – Viernes</span><span>09:00–14:00 · 15:00–20:00</span></li>
+          <li><span>Sábado – Domingo</span><span>Cerrado</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="tel:+34976000000" data-shop-href="phone"><span data-shop-text="phone">976 00 00 00</span></a></li>
+          <li><a href="#" data-shop-href="facebook" target="_blank" rel="noopener noreferrer">Facebook ↗</a></li>
+          <li><a href="contacto.html">Escríbenos</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> Mario &amp; Javi · Zaragoza</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html#aviso-legal">Aviso legal</a>
+        <a href="legal.html#privacidad">Privacidad</a>
+        <a href="legal.html#cookies">Cookies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" data-sticky-cta>
+    <a class="btn btn--yellow" href="index.html#reservar">Reservar cita</a>
+    <a class="btn btn--ghost" href="tel:+34976000000" data-shop-href="phone" aria-label="Llamar">
+      <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg>
+    </a>
+  </div>
+</body>
+</html>

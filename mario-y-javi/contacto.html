@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+
+  <title>Contacto · Mario &amp; Javi, peluquería en Zaragoza</title>
+  <meta name="description" content="Peluquería Mario &amp; Javi: C. de Averroes 14, 50018 Zaragoza. Teléfono, horario, cómo llegar y formulario de contacto.">
+  <meta name="theme-color" content="#0d0d0d">
+  <!-- TODO: remove this line once Mario &amp; Javi approve the site, so Google can list it -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Contacto · Mario &amp; Javi">
+  <meta property="og:image" content="images/fachada.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&family=Bebas+Neue&family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles/base.css?v=17">
+  <link rel="stylesheet" href="styles/nav.css?v=17">
+  <link rel="stylesheet" href="styles/pages.css?v=17">
+
+  <script src="scripts/config.js?v=17" defer></script>
+  <script src="scripts/nav.js?v=17" defer></script>
+  <script src="scripts/mailer.js?v=17" defer></script>
+  <script src="scripts/pages.js?v=17" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar" data-topbar>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span class="pole" aria-hidden="true">
+        <span class="pole__globe"></span>
+        <span class="pole__collar"></span>
+        <span class="pole__glass"><span class="pole__stripes"></span></span>
+        <span class="pole__collar pole__collar--bottom"></span>
+      </span>
+      <span class="menu-btn__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="topbar__links" aria-label="Principal">
+      <a href="index.html">inicio</a>
+      <a href="sobre-nosotros.html">nosotros</a>
+      <a href="index.html#clientes">clientes</a>
+      <a href="index.html#reservar">reservar</a>
+      <a href="contacto.html" aria-current="page">contacto</a>
+    </nav>
+    <a class="topbar__phone" href="tel:+34976000000" data-shop-href="phone" aria-label="Llamar a la peluquería">
+      <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg>
+      <span data-shop-text="phone">976 00 00 00</span>
+    </a>
+  </header>
+
+  <!-- ================= SLIDE-OUT MENU ================= -->
+  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+  <aside class="drawer box box--dark" id="menu" aria-label="Menú principal" inert>
+    <div class="drawer__head">
+      <span class="drawer__brand">
+        <span class="pole" aria-hidden="true">
+          <span class="pole__globe"></span>
+          <span class="pole__collar"></span>
+          <span class="pole__glass"><span class="pole__stripes"></span></span>
+          <span class="pole__collar pole__collar--bottom"></span>
+        </span>
+        Mario &amp; Javi
+      </span>
+      <button class="drawer__close" type="button" aria-label="Cerrar menú" data-drawer-close>
+        <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Menú">
+      <ol class="drawer__links">
+        <li><a href="index.html"><span>01</span>Inicio</a></li>
+        <li><a href="sobre-nosotros.html"><span>02</span>Sobre nosotros</a></li>
+        <li><a href="index.html#clientes"><span>03</span>Clientes</a></li>
+        <li><a href="index.html#reservar"><span>04</span>Reservar cita</a></li>
+        <li><a href="contacto.html" aria-current="page"><span>05</span>Contacto</a></li>
+        <li><a href="legal.html"><span>06</span>Legal</a></li>
+      </ol>
+    </nav>
+    <a class="btn btn--yellow" href="index.html#reservar">
+      Reservar cita <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-arrow"/></svg>
+    </a>
+    <div class="checker checker--sm" aria-hidden="true"></div>
+    <ul class="drawer__info">
+      <li><a href="tel:+34976000000" data-shop-href="phone"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg><span data-shop-text="phone">976 00 00 00</span></a></li>
+      <li><a href="#" data-shop-href="maps" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-pin"/></svg><span data-shop-text="address">C. de Averroes, 14, 50018 Zaragoza</span></a></li>
+      <li><a href="#" data-shop-href="facebook" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-facebook"/></svg>Facebook</a></li>
+    </ul>
+  </aside>
+
+  <main id="main">
+    <!-- ================= PAGE HEADER ================= -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="page-hero__ghost" aria-hidden="true">CONTACTO</p>
+      <div class="container">
+        <h1 class="page-hero__title" id="page-title">Contacto</h1>
+        <div class="checker" aria-hidden="true"></div>
+        <p class="page-hero__text">Ven a vernos, llámanos o escríbenos. Solemos estar a tope, así que te recomendamos pedir cita.</p>
+      </div>
+    </section>
+
+    <div class="checker checker--lg" aria-hidden="true"></div>
+
+    <!-- ================= INFO + HOURS ================= -->
+    <section class="section section--paper" aria-label="Datos de contacto">
+      <div class="container stack">
+        <div class="split">
+          <div class="box box--dark reveal">
+            <h2>Dónde estamos</h2>
+            <ul class="contact-list">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-pin"/></svg>
+                <div><a href="#" data-shop-href="maps" target="_blank" rel="noopener noreferrer" data-shop-text="address">C. de Averroes, 14, 50018 Zaragoza</a><small>Peluquería y barbería</small></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg>
+                <div><a href="tel:+34976000000" data-shop-href="phone" data-shop-text="phone">976 00 00 00</a><small>Llámanos para pedir cita</small></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-facebook"/></svg>
+                <div><a href="#" data-shop-href="facebook" target="_blank" rel="noopener noreferrer">Facebook</a><small>Novedades y fotos de nuestros cortes</small></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-card"/></svg>
+                <div>Tarjeta de crédito, débito y pago con el móvil (NFC)</div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-users"/></svg>
+                <div>Ideal para niños · Aseo para clientes<small>El aparcamiento no está adaptado para silla de ruedas</small></div>
+              </li>
+            </ul>
+            <div class="contact-actions">
+              <a class="btn btn--yellow" href="#" data-shop-href="maps" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-pin"/></svg> Cómo llegar
+              </a>
+              <a class="btn btn--ghost" href="tel:+34976000000" data-shop-href="phone">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg> Llamar
+              </a>
+            </div>
+          </div>
+
+          <div class="box reveal">
+            <h2>Horario</h2>
+            <ul class="hours" data-shop-hours>
+              <li><span>Lunes – Miércoles</span><span>09:20–13:00 · 15:45–20:00</span></li>
+              <li><span>Jueves – Viernes</span><span>09:00–14:00 · 15:00–20:00</span></li>
+              <li><span>Sábado – Domingo</span><span>Cerrado</span></li>
+            </ul>
+            <p class="box__actions">
+              <a class="btn btn--dark" href="index.html#reservar">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-calendar"/></svg> Reservar cita
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- ================= MAP + FORM ================= -->
+        <div class="split">
+          <div class="box box--dark map reveal">
+            <div class="map__placeholder">
+              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-pin"/></svg>
+              <h3>Mapa</h3>
+              <p>Al cargar el mapa, Google puede guardar cookies en tu navegador. Más información en la <a href="legal.html#cookies">política de cookies</a>.</p>
+              <button class="btn btn--yellow" type="button" data-map-load>Cargar mapa</button>
+            </div>
+          </div>
+
+          <form class="box box--yellow form-grid reveal" id="contact-form" novalidate>
+            <h2>Escríbenos</h2>
+            <p>¿Dudas, encargos o cualquier cosa que quieras contarnos? Te respondemos lo antes posible.</p>
+            <div class="field">
+              <label for="c-name">Nombre</label>
+              <input class="input" id="c-name" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="Tu nombre">
+            </div>
+            <div class="field">
+              <label for="c-contact">Email o teléfono</label>
+              <input class="input" id="c-contact" name="contact" autocomplete="email" required maxlength="80" placeholder="Para poder responderte">
+            </div>
+            <div class="field">
+              <label for="c-message">Mensaje</label>
+              <textarea class="input" id="c-message" name="message" required maxlength="1000" placeholder="Escribe tu mensaje"></textarea>
+            </div>
+            <label class="toggle">
+              <span>He leído y acepto la <a href="legal.html#privacidad">política de privacidad</a>.</span>
+              <span class="switch">
+                <input type="checkbox" name="consent" role="switch" aria-label="Acepto la política de privacidad">
+                <span class="switch__track"></span>
+                <span class="switch__thumb"></span>
+              </span>
+            </label>
+            <input class="honeypot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn--dark" type="submit">
+              Enviar mensaje <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-mail"/></svg>
+            </button>
+            <p class="form-status" data-contact-status role="status" aria-live="polite"></p>
+            <p class="secure-note">
+              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-shield"/></svg>
+              Conexión segura. Solo usamos tus datos para responderte.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="checker checker--lg" aria-hidden="true"></div>
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Mario &amp; Javi</p>
+        <p class="footer__tag">Cortes · Afeitados · Peluquería · Barbas</p>
+      </div>
+      <div>
+        <h3>Visítanos</h3>
+        <address>C. de Averroes, 14<br>50018 Zaragoza</address>
+        <a href="#" data-shop-href="maps" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
+      </div>
+      <div>
+        <h3>Horario</h3>
+        <ul class="footer__hours" data-shop-hours>
+          <li><span>Lunes – Miércoles</span><span>09:20–13:00 · 15:45–20:00</span></li>
+          <li><span>Jueves – Viernes</span><span>09:00–14:00 · 15:00–20:00</span></li>
+          <li><span>Sábado – Domingo</span><span>Cerrado</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="tel:+34976000000" data-shop-href="phone"><span data-shop-text="phone">976 00 00 00</span></a></li>
+          <li><a href="#" data-shop-href="facebook" target="_blank" rel="noopener noreferrer">Facebook ↗</a></li>
+          <li><a href="contacto.html">Escríbenos</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> Mario &amp; Javi · Zaragoza</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html#aviso-legal">Aviso legal</a>
+        <a href="legal.html#privacidad">Privacidad</a>
+        <a href="legal.html#cookies">Cookies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" data-sticky-cta>
+    <a class="btn btn--yellow" href="index.html#reservar">Reservar cita</a>
+    <a class="btn btn--ghost" href="tel:+34976000000" data-shop-href="phone" aria-label="Llamar">
+      <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-phone"/></svg>
+    </a>
+  </div>
+</body>
+</html>
