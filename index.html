@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: this page only loads its own styles and images -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'self'; object-src 'none'">
+  <title>Webs de demostración · Zaragoza</title>
+  <meta name="description" content="Webs de demostración para negocios de Zaragoza.">
+  <!-- Demo sites use test phone numbers: keep this page out of Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <style>
+    /* index.html: the list of every demo site in this repo. Add a new <li> when you publish a demo. */
+    :root {
+      --bg: #f6f4ef; --card: #fff; --ink: #1d1b19; --muted: #6b655e; --line: rgba(29, 27, 25, .1);
+      --accent: #1d1b19; --spring: cubic-bezier(.34, 1.56, .64, 1);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121110; --card: #1c1a18; --ink: #f3f1ec; --muted: #a39d95; --line: rgba(255, 255, 255, .12); --accent: #f3f1ec; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    main { width: min(100% - 32px, 1100px); margin: 0 auto; padding: clamp(40px, 8vw, 96px) 0 64px; }
+    h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1; letter-spacing: -.03em; }
+    .lead { margin: 16px 0 40px; max-width: 52ch; color: var(--muted); font-size: 1.08rem; }
+    ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    a.card {
+      display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; color: inherit;
+      border-radius: 22px; background: var(--card); border: 1px solid var(--line);
+      transition: transform .45s var(--spring), box-shadow .3s;
+    }
+    a.card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .45); }
+    a.card:active { transform: scale(.97); transition-duration: .08s; }
+    a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .thumb { aspect-ratio: 4 / 3; background: var(--line); }
+    .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .body { display: grid; gap: 4px; padding: 16px 18px 20px; }
+    .type { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .name { font-size: 1.2rem; font-weight: 700; }
+    .go { margin-top: 6px; font-size: .9rem; font-weight: 600; }
+    footer { margin-top: 48px; font-size: .85rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { a.card, a.card:hover, a.card:active { transition: none; transform: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Webs de demostración.</h1>
+    <p class="lead">Webs de muestra para negocios de Zaragoza. Los teléfonos y formularios son de prueba hasta que el negocio da el visto bueno.</p>
+
+    <ul>
+      <li><a class="card" href="mario-y-javi/">
+        <div class="thumb"><img src="mario-y-javi/images/fachada.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Fachada de la peluquería Mario y Javi"></div>
+        <div class="body"><span class="type">Peluquería</span><span class="name">Mario &amp; Javi</span><span class="go">Ver la web →</span></div>
+      </a></li>
+      <li><a class="card" href="barbershop-504/">
+        <div class="thumb"><img src="barbershop-504/images/gal-1.webp" width="700" height="525" loading="lazy" decoding="async" alt="Interior de Barbershop 504"></div>
+        <div class="body"><span class="type">Barbería</span><span class="name">Barbershop 504</span><span class="go">Ver la web →</span></div>
+      </a></li>
+      <li><a class="card" href="la-crem/">
+        <div class="thumb"><img src="la-crem/images/hero-700.webp" width="700" height="525" loading="lazy" decoding="async" alt="Tartas de la pastelería La Crem"></div>
+        <div class="body"><span class="type">Pastelería</span><span class="name">La Crem</span><span class="go">Ver la web →</span></div>
+      </a></li>
+      <li><a class="card" href="bar-picasso-51/">
+        <div class="thumb"><img src="bar-picasso-51/images/tortilla-thumb.webp" width="700" height="525" loading="lazy" decoding="async" alt="Tapa de tortilla del Bar Picasso 51"></div>
+        <div class="body"><span class="type">Bar</span><span class="name">Bar Picasso 51</span><span class="go">Ver la web →</span></div>
+      </a></li>
+    </ul>
+
+    <footer>Hecho por Birol · Zaragoza</footer>
+  </main>
+</body>
+</html>
