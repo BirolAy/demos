@@ -1,0 +1,393 @@
+/* =============================================================
+   pages.css — Sobre nosotros, Contacto and Legal
+   ============================================================= */
+
+/* ---------- 1. Page header (a smaller version of the home hero) ---------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: calc(var(--topbar-h) + clamp(40px, 7vw, 80px)) clamp(48px, 7vw, 80px);
+  color: var(--white);
+  background: radial-gradient(ellipse 50% 70% at 85% 30%, #303030 0%, transparent 70%),
+    linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
+}
+.page-hero__ghost {
+  position: absolute;
+  right: -0.05em;
+  bottom: -0.18em;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(5rem, 18vw, 16rem);
+  line-height: 0.8;
+  /* same crisp soft fill as the home page (no blurry outline) */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+.page-hero__title {
+  position: relative;
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  line-height: 0.95;
+  color: var(--white);
+  text-shadow: 0 2px 0 #2b2b2b, 0 16px 34px rgba(0, 0, 0, 0.55);
+}
+.page-hero .checker {
+  width: min(100%, 360px);
+  margin-block: 20px 18px;
+}
+.page-hero__text {
+  position: relative;
+  max-width: 50ch;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- 2. Shared bits ---------- */
+.split {
+  display: grid;
+  gap: 24px;
+  align-items: stretch;
+}
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.box h2,
+.box h3 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  line-height: 1;
+}
+.box h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  margin-bottom: 16px;
+}
+.box h3 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+.box p + p {
+  margin-top: 12px;
+}
+
+.box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Vertical spacing between stacked blocks */
+.stack > * + * {
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+.photo {
+  padding: 0;
+  margin: 0;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo figcaption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  padding: 10px 14px 8px;
+  border-radius: 12px;
+  background: rgba(13, 13, 13, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--white);
+  font-size: 0.88rem;
+}
+.photo--tall {
+  min-height: 420px;
+}
+
+/* ---------- 3. Sobre nosotros ---------- */
+.team {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.member {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.member__portrait {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  background: radial-gradient(circle at 35% 30%, #3a3a3a, #0d0d0d 70%);
+  color: var(--silver);
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 4rem;
+  box-shadow: 0 0 0 6px var(--white), 0 0 0 10px var(--black), var(--shadow-lg);
+}
+.box--yellow .member__portrait {
+  box-shadow: 0 0 0 6px var(--yellow-soft), 0 0 0 10px var(--black), var(--shadow-lg);
+}
+.member .member__name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+}
+.member__role {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.gallery {
+  display: grid;
+  gap: 24px;
+}
+.gallery .photo {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 900px) {
+  .gallery {
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .gallery .photo {
+    aspect-ratio: auto;
+    min-height: 460px;
+  }
+}
+
+.prices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px 40px;
+}
+@media (min-width: 760px) {
+  .prices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.prices li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* dotted "leader" between the service name and the price, like a menu board */
+.prices li::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 2px dotted rgba(255, 255, 255, 0.25);
+  transform: translateY(-4px);
+}
+.prices__price {
+  order: 2;
+  font-family: var(--font-num);
+  font-weight: 500;
+  font-size: 1.55rem;
+  color: var(--yellow);
+}
+.prices__note {
+  margin-top: 16px;
+  font-size: 0.82rem;
+  opacity: 0.6;
+}
+
+/* ---------- 4. Contacto ---------- */
+.contact-list {
+  list-style: none;
+  margin: 20px 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.contact-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.contact-list .icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--yellow);
+}
+.contact-list a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* easy to tap */
+}
+.contact-list .icon {
+  margin-top: 11px;
+}
+.contact-list a:hover {
+  color: var(--yellow);
+}
+.contact-list small {
+  display: block;
+  opacity: 0.6;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hours {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.hours li span:first-child {
+  font-weight: 700;
+}
+.hours li span:last-child {
+  text-align: right;
+}
+
+.map {
+  position: relative;
+  padding: 0;
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+}
+.map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.map__placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 420px;
+  padding: 32px;
+  text-align: center;
+}
+.map__placeholder .icon {
+  width: 42px;
+  height: 42px;
+  color: var(--yellow);
+}
+.map__placeholder p {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* ---------- 5. Legal ---------- */
+.legal {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .legal {
+    grid-template-columns: 280px 1fr;
+  }
+  .legal__toc {
+    position: sticky;
+    top: calc(var(--topbar-h) + 16px);
+  }
+}
+.legal__toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.legal__toc a {
+  display: block;
+  padding: 8px 0;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+.legal__toc a:hover {
+  color: var(--yellow);
+}
+
+.prose {
+  max-width: 75ch;
+}
+.prose section + section {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+}
+.prose h2 {
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.prose h3 {
+  font-size: 1.5rem;
+  margin: 28px 0 8px;
+}
+.prose p,
+.prose li {
+  font-size: 1rem;
+}
+.prose ul {
+  padding-left: 1.2em;
+  margin: 10px 0;
+}
+.prose li + li {
+  margin-top: 6px;
+}
+.prose a {
+  font-weight: 600;
+}
+.prose .placeholder {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(242, 194, 0, 0.35);
+  font-weight: 700;
+}
+
+.notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(242, 194, 0, 0.2);
+  border: 1px solid rgba(217, 169, 0, 0.5);
+  font-size: 0.92rem;
+}
+.notice .icon {
+  margin-top: 2px;
+}

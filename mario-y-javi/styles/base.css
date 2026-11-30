@@ -1,0 +1,826 @@
+/* =============================================================
+   base.css — the design system for every page.
+   Tokens, reset, boxes, clicky buttons, iOS switch, forms,
+   scroll transitions, CTA band (with liquid cursor) and footer.
+   ============================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --black: #0d0d0d;
+  --ink: #141414;
+  --charcoal: #242424;
+  --yellow: #f2c200;
+  --yellow-soft: #ffd83a;
+  --yellow-deep: #d9a900;
+  --white: #ffffff;
+  --paper: #f6f4ef;
+  --stone: #e4e2dc;
+  --silver: #c9c9c9;
+  --muted: #6f6f6f;
+  --pole-red: #d62828;
+  --pole-blue: #1d4ed8;
+  --ok: #1f9d55;
+  --error: #d62828;
+
+  /* Fonts: Cinzel = the sign, Bebas = wall posters, Inter = clean reading text,
+     Barlow Condensed = big numbers (times, dates, prices) */
+  --font-title: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-head: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  --radius: 24px;
+  --radius-sm: 14px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 8px 18px rgba(0, 0, 0, 0.14),
+    0 22px 44px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.16), 0 14px 28px rgba(0, 0, 0, 0.18),
+    0 34px 64px rgba(0, 0, 0, 0.2);
+
+  /* "Spring" easing: overshoots a little, then settles — feels like iOS */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --max: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --topbar-h: 76px;
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--topbar-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+address {
+  font-style: normal;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- 3. Layout ---------- */
+.container {
+  width: min(100% - var(--gutter) * 2, var(--max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(72px, 10vw, 128px);
+}
+.section--black {
+  background: var(--black);
+  color: var(--white);
+}
+.section--yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+.section--paper {
+  background: var(--paper);
+}
+.section--stone {
+  background: var(--stone);
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+}
+
+.lead {
+  margin-top: 16px;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+/* ---------- 4. Checkered strip (slides sideways as you scroll) ---------- */
+.checker {
+  --cell: 10px;
+  height: calc(var(--cell) * 2);
+  background: conic-gradient(var(--black) 0 25%, var(--white) 0 50%, var(--black) 0 75%, var(--white) 0)
+    0 0 / calc(var(--cell) * 2) calc(var(--cell) * 2);
+}
+.checker--sm {
+  --cell: 6px;
+}
+/* The big strips glide sideways as you scroll. The pattern sits on a slightly
+   wider layer that moves with transform (GPU = buttery smooth); nav.js eases
+   --checker-x so it follows the scroll with a little inertia. */
+.checker--lg {
+  --cell: 14px;
+  position: relative;
+  overflow: hidden;
+  background: none;
+}
+.checker--lg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--cell) * -2);
+  right: calc(var(--cell) * -2);
+  background: conic-gradient(var(--black) 0 25%, var(--white) 0 50%, var(--black) 0 75%, var(--white) 0)
+    0 0 / calc(var(--cell) * 2) calc(var(--cell) * 2);
+  transform: translate3d(var(--checker-x, 0px), 0, 0);
+  will-change: transform;
+}
+
+/* ---------- 5. Boxes (macOS-card style + drop shadow) ---------- */
+.box {
+  --box-bg: linear-gradient(135deg, #ffffff 0%, #f4f2ec 55%, #e9e5dc 100%);
+  --box-fg: var(--ink);
+  --box-line: rgba(0, 0, 0, 0.07);
+  --streak: rgba(255, 255, 255, 0.95);
+  --glow: rgba(242, 194, 0, 0.16);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: var(--radius);
+  border: 1px solid var(--box-line);
+  background: var(--box-bg);
+  color: var(--box-fg);
+  box-shadow: var(--shadow);
+  transition: transform 0.45s var(--spring), box-shadow 0.35s ease;
+}
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(118deg, transparent 0 47%, var(--streak) 47.4%, transparent 48.4%),
+    radial-gradient(ellipse 80% 60% at 85% 0%, var(--glow), transparent 70%);
+}
+.box--dark {
+  --box-bg: linear-gradient(135deg, #2c2c2c 0%, #151515 55%, #1d1d1d 100%);
+  --box-fg: var(--white);
+  --box-line: rgba(255, 255, 255, 0.09);
+  --streak: rgba(255, 255, 255, 0.14);
+  --glow: rgba(242, 194, 0, 0.14);
+}
+.box--yellow {
+  --box-bg: linear-gradient(135deg, var(--yellow-soft) 0%, var(--yellow) 50%, var(--yellow-deep) 100%);
+  --box-fg: var(--black);
+  --box-line: rgba(0, 0, 0, 0.1);
+  --streak: rgba(255, 255, 255, 0.55);
+  --glow: rgba(255, 255, 255, 0.35);
+}
+.box--hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- 6. Buttons — clicky: lift on hover, squish on press ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 52px;
+  padding: 0.8em 1.6em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: transform 0.35s var(--spring), box-shadow 0.25s ease, background-color 0.2s ease,
+    color 0.2s ease;
+}
+/* glossy top highlight */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+.btn:active {
+  transform: scale(0.95);
+  transition-duration: 0.08s;
+}
+.btn .icon {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.35s var(--spring);
+}
+.btn:hover .icon {
+  transform: translateX(3px);
+}
+
+.btn--yellow {
+  background: linear-gradient(180deg, #ffd84a, var(--yellow) 60%, #e6b600);
+  color: var(--black);
+  box-shadow: 0 8px 20px rgba(242, 194, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+.btn--yellow:active {
+  box-shadow: 0 2px 6px rgba(242, 194, 0, 0.3), inset 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.btn--dark {
+  background: linear-gradient(180deg, #2f2f2f, #0d0d0d);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.btn--dark::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 55%);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: currentColor;
+  border-color: currentColor;
+}
+.btn--ghost::after {
+  display: none;
+}
+.btn--ghost:hover {
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.btn--text {
+  min-height: 48px;
+  padding-inline: 1.1em;
+  background: transparent;
+  color: currentColor;
+}
+.btn--text::after {
+  display: none;
+}
+.btn--text:hover {
+  background: rgba(127, 127, 127, 0.14);
+  transform: none;
+}
+
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Round glossy 3D button (like the widget buttons in the reference) */
+.orb {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #ededed;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at 50% 28%, #555 0%, #2a2a2a 50%, #151515 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), inset 0 -4px 8px rgba(0, 0, 0, 0.55),
+    0 8px 18px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.35s var(--spring), box-shadow 0.2s ease, color 0.2s ease;
+}
+.orb:hover {
+  transform: translateY(-2px);
+  color: var(--yellow);
+}
+.orb:active {
+  transform: scale(0.9);
+  transition-duration: 0.08s;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.75), 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.orb[disabled] {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+.orb .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- 7. iOS-style switch ---------- */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.switch {
+  --on: #34c759; /* iOS green */
+  position: relative;
+  flex: none;
+  width: 51px;
+  height: 31px;
+}
+.switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.switch__track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.36);
+  transition: background-color 0.3s ease;
+}
+.switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), 0 3px 1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.4s var(--spring), width 0.2s ease;
+}
+.switch input:checked ~ .switch__track {
+  background: var(--on);
+}
+.switch input:checked ~ .switch__thumb {
+  transform: translateX(20px);
+}
+/* while pressing, the thumb stretches — just like iOS */
+.switch input:active ~ .switch__thumb {
+  width: 33px;
+}
+.switch input:checked:active ~ .switch__thumb {
+  transform: translateX(14px);
+}
+.switch input:focus-visible ~ .switch__track {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.switch.is-invalid .switch__track {
+  box-shadow: 0 0 0 2px var(--error);
+}
+
+/* ---------- 8. Stars (only for real ratings) ---------- */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--yellow);
+}
+.stars svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- 9. Forms ---------- */
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+textarea.input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+.form-grid .btn {
+  width: 100%;
+}
+.honeypot {
+  display: none;
+}
+.secure-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.secure-note svg {
+  width: 16px;
+  height: 16px;
+}
+.form-status {
+  font-size: 0.92rem;
+  min-height: 1.5em;
+}
+.form-status--error {
+  color: var(--error);
+  font-weight: 600;
+}
+.form-status--ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+.box--yellow .form-status--ok {
+  color: var(--black);
+}
+.box--yellow .form-status--error {
+  color: #8f1116;
+}
+.box--yellow .switch {
+  --on: var(--black);
+}
+
+/* ---------- 10. CTA band + black liquid that follows the cursor ---------- */
+.cta-band {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  padding: clamp(32px, 5vw, 64px);
+}
+.cta-band > *:not(.liquid) {
+  position: relative;
+  z-index: 1;
+}
+.cta-band .section-title {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+}
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (min-width: 860px) {
+  .cta-band {
+    grid-template-columns: 1.4fr auto;
+  }
+}
+
+/* The blob is painted YELLOW with "difference" blending:
+   yellow on the yellow box = black, black text under it = yellow (stays readable) */
+.liquid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.cta-band:hover .liquid {
+  opacity: 1;
+}
+/* Put the box's white shine line ABOVE the liquid. Underneath, the "difference"
+   blend turned it into a blue line inside the black blob; on top it reads as a gloss. */
+.cta-band::before {
+  z-index: 3;
+}
+.liquid__goo {
+  position: absolute;
+  inset: 0;
+  filter: url(#goo);
+}
+.liquid__goo i {
+  --s: 60px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background: var(--yellow);
+  will-change: transform;
+}
+
+/* ---------- 11. Footer ---------- */
+.footer {
+  background: var(--black);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+}
+.footer__grid {
+  display: grid;
+  gap: 36px;
+  padding-block: 56px 40px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 960px) {
+  .footer__grid {
+    grid-template-columns: 1.3fr 1fr 1.2fr 1fr;
+  }
+}
+.footer h3 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.footer__brand {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.footer__tag {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.footer a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* easy to tap with a thumb */
+}
+.footer address a {
+  display: flex;
+}
+.footer a:hover {
+  color: var(--yellow);
+}
+.footer__hours li {
+  display: grid;
+}
+.footer__hours li {
+  padding-block: 4px;
+}
+.footer__hours span:first-child {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.footer__hours span:last-child {
+  color: var(--white);
+}
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  padding-block: 20px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.footer__legal a {
+  padding-inline: 4px;
+}
+
+/* ---------- 12. Sticky "Reservar" bar (phones only) ---------- */
+.sticky-cta {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgba(13, 13, 13, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.45s var(--spring), opacity 0.3s ease;
+}
+.sticky-cta .btn {
+  flex: 1;
+}
+.sticky-cta .btn--ghost {
+  flex: none;
+  width: 52px;
+  padding: 0;
+  color: var(--white);
+}
+.sticky-cta.is-hidden {
+  transform: translateY(140%);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 860px) {
+  .sticky-cta {
+    display: none;
+  }
+}
+
+/* ---------- 13. Scroll transitions ---------- */
+/* Sections marked data-scene grow from a rounded card into full width
+   as they scroll in (nav.js sets --enter from 0 to 1). */
+[data-scene] {
+  clip-path: inset(
+    0 calc((1 - var(--enter, 1)) * 5vw) round calc((1 - var(--enter, 1)) * 64px)
+  );
+}
+
+/* Content fades up, un-blurs and settles, one item after another */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px) scale(0.98);
+  filter: blur(8px);
+  transition: opacity 0.8s ease, transform 0.9s var(--smooth), filter 0.8s ease;
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Phones and tablets: skip the effects that make scrolling heavy there
+   (a clip-path recalculated every frame, blurred fade-ins, background blur) */
+@media (max-width: 767px), (pointer: coarse) {
+  [data-scene] {
+    clip-path: none;
+  }
+  .js .reveal {
+    filter: none;
+    transform: translateY(20px);
+  }
+  .sticky-cta {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(13, 13, 13, 0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  [data-scene] {
+    clip-path: none;
+  }
+}
