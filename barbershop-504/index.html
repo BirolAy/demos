@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+
+  <title>Barbershop 504 · Barbería en Actur, Zaragoza</title>
+  <meta name="description" content="Barbershop 504: degradados, barba y navaja en Actur (Zaragoza), cerca de Grancasa. Más que una barbería, tu espacio de confianza. Reserva tu cita.">
+  <meta name="theme-color" content="#f3f1ec">
+  <!-- TODO: remove noindex once the business approves the site -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="preload" as="image" href="images/hero-1100.webp" imagesrcset="images/hero-640.webp 640w, images/hero-1100.webp 1100w, images/hero-1600.webp 1600w" imagesizes="(max-width: 1023px) 92vw, 50vw" fetchpriority="high">
+
+  <link rel="stylesheet" href="styles/main.css?v=4">
+
+  <script src="scripts/config.js?v=4" defer></script>
+  <script src="scripts/mailer.js?v=4" defer></script>
+  <script src="scripts/main.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Icon sprite: tiny stroke icons reused with <use href="#i-name"> -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-fade" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-beard" viewBox="0 0 24 24"><path d="M5 9c0 6 2 10 7 10s7-4 7-10M5 9c2 2 4 2 7 2s5 0 7-2M9.5 14.5c1.5 1 3.5 1 5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-razor" viewBox="0 0 24 24"><path d="M3 15 15 5l4 4-9 10H3zM15 5l2-2 4 4-2 2M7 15l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-brow" viewBox="0 0 24 24"><path d="M3 14c4-6 12-7 18-3M7 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.600 6.400L21 9.200l-5 4.400 1.500 6.900L12 17l-5.500 3.500L8 13.600 3 9.200l6.400-.8z" fill="currentColor"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1c.6 6.500 4.500 10.400 11 11-6.500.6-10.400 4.500-11 11-.6-6.500-4.500-10.400-11-11 6.500-.6 10.400-4.500 11-11z" fill="currentColor"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar" data-topbar>
+    <a class="wordmark" href="#inicio" aria-label="Barbershop 504, inicio">Barbershop <span>504</span></a>
+
+    <nav class="navcap" id="nav" aria-label="Principal" data-nav>
+      <a href="#servicios" data-spy="servicios">Servicios</a>
+      <a href="#equipo" data-spy="equipo">Equipo</a>
+      <a href="#galeria" data-spy="galeria">Galería</a>
+      <a href="#opiniones" data-spy="opiniones">Opiniones</a>
+      <a href="#contacto" data-spy="contacto">Contacto</a>
+      <!-- Only shown inside the phone menu -->
+      <a class="navcap__call" href="tel:+34600000000" data-shop-href="phone">Llamar</a>
+    </nav>
+
+    <div class="topbar__right">
+      <a class="btn btn--dark btn--sm" href="#" data-booking target="_blank" rel="noopener">Reservar <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú" data-menu-btn>
+        <svg class="ico ico--open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="ico ico--close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
+
+      <!-- Rotating round text badge (desktop only) -->
+      <div class="badge" aria-hidden="true" data-badge>
+        <svg viewBox="0 0 120 120" class="badge__ring">
+          <defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+          <text><textPath href="#badge-circle" startOffset="0">MÁS QUE UNA BARBERÍA · ACTUR · ZARAGOZA · </textPath></text>
+        </svg>
+        <svg class="badge__star"><use href="#i-spark"/></svg>
+      </div>
+
+      <div class="hero__text">
+        <h1 class="hero__title" id="hero-title">Más que una barbería,<br><em>tu espacio de confianza.</em></h1>
+        <p class="hero__sub">Degradados, barba y navaja en Actur. Cortes a medida, buena música y un trato que te hace sentir como en casa.</p>
+        <div class="hero__cta">
+          <a class="btn btn--dark" href="#" data-booking target="_blank" rel="noopener">Reservar cita <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+          <a class="btn btn--light" href="#servicios">Ver precios</a>
+        </div>
+      </div>
+
+      <div class="stage" data-stage>
+        <!-- Photo + the little floating chips around it -->
+        <div class="stage__photo">
+          <div class="stage__frame">
+            <img src="images/hero-1100.webp" srcset="images/hero-640.webp 640w, images/hero-1100.webp 1100w, images/hero-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 50vw" width="1100" height="825" alt="Puesto de trabajo de Barbershop 504: máquinas, tijeras y brocha sobre una pared de ladrillo negro" fetchpriority="high">
+          </div>
+          <ul class="chips" aria-label="Lo que hacemos">
+            <li class="chip chip--1" data-depth="-0.05" data-rot="-6"><svg class="ico" aria-hidden="true"><use href="#i-fade"/></svg><span>Degradados</span></li>
+            <li class="chip chip--2" data-depth="0.04" data-rot="4"><svg class="ico" aria-hidden="true"><use href="#i-beard"/></svg><span>Barba</span></li>
+            <li class="chip chip--3" data-depth="-0.07" data-rot="5"><svg class="ico" aria-hidden="true"><use href="#i-razor"/></svg><span>Navaja</span></li>
+            <li class="chip chip--4" data-depth="0.05" data-rot="-4"><svg class="ico" aria-hidden="true"><use href="#i-brow"/></svg><span>Cejas</span></li>
+          </ul>
+        </div>
+
+        <!-- Left note card + hairline to the photo -->
+        <div class="note note--l" data-depth="-0.04" data-rot="-3">
+          <span class="note__icon"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <p class="note__title">Te asesoramos qué corte te queda mejor.</p>
+          <p class="note__sub">Escuchamos lo que quieres.</p>
+          <svg class="hair hair--l" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C10 70 90 105 200 108" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+
+        <!-- Right rating card + hairline to the photo -->
+        <div class="note note--r" data-depth="0.05" data-rot="3">
+          <p class="note__rating"><strong data-shop-text="googleScore">4,9</strong> <svg class="ico star" aria-hidden="true"><use href="#i-star"/></svg> en Google</p>
+          <p class="note__rating"><strong data-shop-text="booksyScore">5,0</strong> <svg class="ico star" aria-hidden="true"><use href="#i-star"/></svg> en Booksy</p>
+          <p class="note__sub">Reseñas reales de clientes.</p>
+          <svg class="hair hair--r" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0C190 70 110 105 0 108" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+
+        <!-- Bottom-left: social proof -->
+        <div class="proof">
+          <span class="proof__line" aria-hidden="true"></span>
+          <p>Más de <strong data-shop-text="booksyCount">694</strong> opiniones en Booksy</p>
+          <div class="avatars" data-avatars aria-hidden="true"></div>
+        </div>
+
+        <!-- Bottom-right: motto -->
+        <p class="motto"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span>Menos prisas.<br>Más estilo.</span></p>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section class="section" id="servicios" aria-labelledby="servicios-title">
+      <div class="wrap services">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Servicios y precios</p>
+          <h2 id="servicios-title">Precios claros, <em>sin sorpresas.</em></h2>
+          <p class="lead">Los mismos precios que en nuestra agenda de Booksy. Reserva en un toque.</p>
+          <a class="btn btn--dark" href="#" data-booking target="_blank" rel="noopener">Reservar cita <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </header>
+        <div class="price-groups" data-services></div>
+      </div>
+    </section>
+
+    <!-- ================= EQUIPO ================= -->
+    <section class="section section--alt" id="equipo" aria-labelledby="equipo-title">
+      <div class="wrap">
+        <header class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Equipo</p>
+          <h2 id="equipo-title">Manos de oficio, <em>trato de casa.</em></h2>
+        </header>
+        <ul class="team" data-team></ul>
+      </div>
+    </section>
+
+    <!-- ================= GALERIA ================= -->
+    <section class="section" id="galeria" aria-labelledby="galeria-title">
+      <div class="wrap">
+        <header class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Galería</p>
+          <h2 id="galeria-title">Pasa y <em>échale un vistazo.</em></h2>
+        </header>
+        <div class="gallery">
+          <figure class="shot shot--a" data-shot><img src="images/gal-1.webp" width="720" height="960" alt="Barbero trabajando frente a un espejo con bombillas en Barbershop 504" loading="lazy" decoding="async"></figure>
+          <figure class="shot shot--b" data-shot><img src="images/gal-2.webp" width="1000" height="750" alt="Interior de la barbería con sillones negros, espejos y pared de ladrillo" loading="lazy" decoding="async"></figure>
+          <figure class="shot shot--c" data-shot><img src="images/gal-3.webp" width="800" height="600" alt="Sala de la barbería con tres puestos de trabajo y espejos iluminados" loading="lazy" decoding="async"></figure>
+          <figure class="shot shot--d" data-shot><img src="images/gal-4.webp" width="800" height="600" alt="Puestos de corte con sillones giratorios y luces de techo" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OPINIONES ================= -->
+    <section class="section section--alt" id="opiniones" aria-labelledby="opiniones-title">
+      <div class="wrap">
+        <header class="section__head reviews__head" data-reveal>
+          <div>
+            <p class="eyebrow">Opiniones</p>
+            <h2 id="opiniones-title">Lo dicen <em>nuestros clientes.</em></h2>
+            <p class="lead"><strong data-shop-text="googleScore">4,9</strong> ★ en Google (<span data-shop-text="googleCount">87</span> reseñas) · <strong data-shop-text="booksyScore">5,0</strong> ★ en Booksy (<span data-shop-text="booksyCount">694</span> reseñas)</p>
+          </div>
+          <div class="arrows">
+            <button class="round-btn" type="button" aria-label="Opiniones anteriores" data-rev-prev><svg class="ico" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+            <button class="round-btn" type="button" aria-label="Opiniones siguientes" data-rev-next><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+          </div>
+        </header>
+      </div>
+      <div class="carousel" data-carousel tabindex="0" aria-label="Opiniones de clientes"></div>
+    </section>
+
+    <!-- ================= HORARIO, UBICACION Y CONTACTO ================= -->
+    <section class="section" id="contacto" aria-labelledby="contacto-title">
+      <div class="wrap">
+        <header class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Horario y ubicación</p>
+          <h2 id="contacto-title">Te esperamos <em>en Actur.</em></h2>
+        </header>
+
+        <div class="visit">
+          <div class="card hours" data-reveal>
+            <div class="hours__top">
+              <h3>Horario</h3>
+              <p class="status" data-open-status></p>
+            </div>
+            <table class="hours__table"><tbody data-hours></tbody></table>
+          </div>
+
+          <div class="card where" data-reveal>
+            <h3>Dónde estamos</h3>
+            <p class="where__addr" data-shop-text="address">C. de Clara Campoamor, 1, 50018 Zaragoza</p>
+            <p class="where__note" data-shop-text="addressNote"></p>
+            <div class="where__btns">
+              <a class="btn btn--dark" href="#" data-shop-href="maps" target="_blank" rel="noopener">Cómo llegar <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+              <a class="btn btn--light" href="tel:+34600000000" data-shop-href="phone"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Llamar</a>
+            </div>
+            <p class="where__phone"><span data-shop-text="phone">600 00 00 00</span></p>
+          </div>
+
+          <form class="card form" id="contact-form" novalidate data-reveal>
+            <h3>Escríbenos</h3>
+            <p class="form__demo">Modo demostración: este formulario no envía nada todavía.</p>
+            <label class="field"><span>Nombre</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span>Teléfono</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+            <label class="field"><span>Mensaje</span><textarea name="message" rows="3" required></textarea></label>
+            <!-- Honeypot: hidden from people, bots fill it in -->
+            <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="toggle">
+              <span class="toggle__text">Acepto la <a href="legal.html#privacidad">política de privacidad</a>.</span>
+              <span class="switch"><input type="checkbox" name="consent" required><span class="switch__track"></span><span class="switch__thumb"></span></span>
+            </label>
+            <button class="btn btn--dark" type="submit">Enviar mensaje <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+            <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta__band" data-reveal>
+          <h2 id="cta-title">Tu próximo corte, <em>a un toque.</em></h2>
+          <div class="cta__btns">
+            <a class="btn btn--light" href="#" data-booking target="_blank" rel="noopener">Reservar cita <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn btn--ghost" href="tel:+34600000000" data-shop-href="phone"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Llamar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="wordmark wordmark--lg">Barbershop <span>504</span></p>
+        <p class="footer__tag">Más que una barbería, tu espacio de confianza.</p>
+      </div>
+      <div>
+        <p class="footer__h">Visítanos</p>
+        <p data-shop-text="address"></p>
+        <p>L–V 09:30–21:00 · Sáb 09:30–15:30</p>
+      </div>
+      <div>
+        <p class="footer__h">Enlaces</p>
+        <p><a href="#servicios">Servicios</a> · <a href="#equipo">Equipo</a> · <a href="#opiniones">Opiniones</a></p>
+        <p><a href="legal.html#aviso-legal">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a></p>
+      </div>
+    </div>
+    <p class="wrap footer__demo">Web de demostración · © 2026 Barbershop 504</p>
+  </footer>
+</body>
+</html>
