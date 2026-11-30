@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Security: only load code from our own site, fonts from Google, forms to Web3Forms, maps from Google -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+
+  <title>Bar Picasso 51 · Bar de barrio en el Actur, Zaragoza</title>
+  <meta name="description" content="Bar Picasso 51, bar de barrio en el Actur (Zaragoza). Desayunos desde las 6:00, tapas y raciones caseras. 4,5 en Google. C. de Pablo Ruiz Picasso, 51.">
+  <meta name="theme-color" content="#8e1c2e">
+  <!-- TODO: remove noindex once the business approves the site -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Bar Picasso 51 · Bar de barrio en el Actur">
+  <meta property="og:description" content="Desayunos desde las 6:00, tapas y raciones caseras. 4,5 en Google.">
+  <meta property="og:image" content="images/tortilla.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 2 families: Fraunces (heavy friendly serif for titles, italic for the dark band) + Inter (clean body/UI text) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,144,700,100;0,144,900,100;1,144,400,100&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="images/tortilla.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="styles/base.css?v=12">
+  <link rel="stylesheet" href="styles/home.css?v=12">
+
+  <!-- boot.js is tiny and runs first: it marks the page as "JavaScript is on" so reveal animations can hide things -->
+  <script src="scripts/boot.js?v=12"></script>
+  <script src="scripts/config.js?v=12" defer></script>
+  <script src="scripts/mailer.js?v=12" defer></script>
+  <script src="scripts/main.js?v=12" defer></script>
+  <script src="scripts/plates.js?v=12" defer></script>
+  <script src="scripts/showcase.js?v=12" defer></script>
+</head>
+<body>
+  <!-- Small icon library: star, arrows, pin and the little card icons. Used with <use href="#i-...">. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.7 7.4L12 18l-6.6 4 1.7-7.4-5.6-5 7.5-.7z"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#5e1424"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M7 4h10l-1 16H8zM7.5 9h9"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Outer colour = the awning red. Everything lives inside the big rounded cream card. -->
+  <div class="page">
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="topbar" data-topbar>
+      <a class="logo" href="#top" aria-label="Bar Picasso 51, inicio">
+        <span class="logo__mark" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg></span>
+        <span class="logo__name">Picasso 51</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#carta">Carta</a>
+        <a href="#carta" data-goto="cafe">Desayunos</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#horario">Horario</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="topbar__right">
+        <a class="btn btn--sm" href="tel:+34976000000" data-bar-href="phone" aria-label="Llamar al bar">Llamar</a>
+        <button class="round menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú" data-menu>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================= HERO: huge title + round plates ================= -->
+      <section class="hero" id="top" data-hero aria-labelledby="hero-title">
+        <svg class="deco deco--a twinkle" aria-hidden="true"><use href="#i-star"/></svg>
+        <svg class="deco deco--b twinkle" aria-hidden="true"><use href="#i-star"/></svg>
+        <svg class="deco deco--c twinkle" aria-hidden="true"><use href="#i-star"/></svg>
+
+        <h1 class="hero__title" id="hero-title"><span style="--i:0">Bar</span> <span style="--i:1">Picasso</span> <span style="--i:2">51.</span></h1>
+        <p class="hero__sub">Bar de barrio en el Actur · desayunos desde las 6:00</p>
+
+        <div class="plates" data-plates role="group" aria-roledescription="carrusel" aria-label="Platos del bar" tabindex="0">
+          <div class="plates__track" data-plates-track></div>
+          <button class="round plates__arrow plates__arrow--prev" type="button" data-plates-prev aria-label="Plato anterior"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+          <button class="round plates__arrow plates__arrow--next" type="button" data-plates-next aria-label="Plato siguiente"><svg aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </div>
+        <p class="plates__cap" data-plates-cap aria-live="polite"></p>
+        <div class="plates__dots" data-plates-dots role="group" aria-label="Elegir plato"></div>
+      </section>
+
+      <!-- ================= DARK BAND + 3 MENU CARDS ================= -->
+      <section class="band" aria-labelledby="band-title">
+        <svg class="deco deco--a" aria-hidden="true"><use href="#i-star"/></svg>
+        <svg class="deco deco--b" aria-hidden="true"><use href="#i-star"/></svg>
+        <div class="wrap">
+          <h2 class="band__title rv" id="band-title"><span>¿Con hambre?</span><span>Aquí se almuerza como en casa.</span></h2>
+          <div class="cards" data-cards></div>
+        </div>
+      </section>
+
+      <!-- ================= STATS ================= -->
+      <section class="wrap" aria-label="Datos del bar">
+        <div class="stats rv">
+          <div class="stat">
+            <span class="stat__eyebrow">Desayunos</span>
+            <p class="stat__num">06:00</p>
+            <p class="stat__label">abrimos de lunes a viernes</p>
+          </div>
+          <div class="stat">
+            <span class="stat__eyebrow">Google</span>
+            <p class="stat__num"><span data-rating>4,5</span><svg class="star" aria-hidden="true"><use href="#i-star"/></svg></p>
+            <p class="stat__label"><span data-rating-count>158</span> reseñas</p>
+          </div>
+          <div class="stat">
+            <span class="stat__eyebrow">Para comer</span>
+            <p class="stat__num" data-price>1–10 €</p>
+            <p class="stat__label">por persona</p>
+          </div>
+          <div class="stat">
+            <span class="stat__eyebrow">Fuera</span>
+            <p class="stat__num stat__num--text">Terraza</p>
+            <p class="stat__label">para tomar algo al aire libre</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LA CARTA (colour-switch showcase, built by showcase.js) ================= -->
+      <section class="show" id="carta" data-show aria-roledescription="carrusel" aria-label="La carta">
+        <div class="show__bgs" data-show-bgs></div>
+        <svg class="deco deco--a twinkle" aria-hidden="true"><use href="#i-star"/></svg>
+        <svg class="deco deco--b twinkle" aria-hidden="true"><use href="#i-star"/></svg>
+        <svg class="deco deco--c twinkle" aria-hidden="true"><use href="#i-star"/></svg>
+        <div class="show__stage">
+          <div class="show__head">
+            <span class="show__tag"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>La carta</span>
+            <div class="show__tools">
+              <button class="show__pause" type="button" data-show-pause aria-pressed="false" aria-label="Pausar el cambio automático">
+                <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+              </button>
+              <span class="show__count" data-show-count aria-hidden="true">01/06</span>
+            </div>
+          </div>
+
+          <div class="show__visual" data-show-visual tabindex="0" role="group" aria-label="Platos de la carta. Desliza o usa las flechas del teclado">
+            <div class="show__words" data-show-words aria-hidden="true"></div>
+            <div class="show__imgs" data-show-imgs></div>
+          </div>
+
+          <div class="show__left">
+            <div class="show__panels" data-show-left aria-live="polite"></div>
+          </div>
+          <div class="show__right">
+            <div class="show__panels" data-show-right></div>
+            <div class="show__arrows">
+              <button class="round" type="button" data-show-prev aria-label="Plato anterior"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+              <button class="round" type="button" data-show-next aria-label="Plato siguiente"><svg aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+            </div>
+          </div>
+          <div class="show__thumbs" data-show-thumbs role="group" aria-label="Elegir plato"></div>
+        </div>
+        <div class="show__bar" data-show-bar aria-hidden="true"><i></i></div>
+      </section>
+
+      <!-- ================= UN BAR DE LOS DE SIEMPRE ================= -->
+      <section class="section wrap" id="nosotros" aria-labelledby="about-title">
+        <div class="about">
+          <div class="about__copy rv">
+            <p class="eyebrow"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>Quiénes somos</p>
+            <h2 class="about__title" id="about-title">Un bar de los de siempre. <span>Lo lleva un matrimonio y en la cocina manda Mari Carmen.</span></h2>
+            <div class="about__text">
+              <p>Aquí no hay modernismos: hay trato familiar, tapas y pinchos en la barra, raciones generosas y almuerzos caseros. La clientela del Actur lo dice en sus reseñas: te hacen sentir como en casa.</p>
+              <p>Abrimos a las 6:00 entre semana para el primer café del día.</p>
+            </div>
+            <ul class="about__facts" aria-label="En resumen">
+              <li>Desayunos desde las 6:00</li>
+              <li>Tapas y raciones caseras</li>
+              <li>Terraza</li>
+            </ul>
+            <blockquote class="about__quote">
+              <p>Te hacen sentir como en casa.</p>
+              <cite>Pilar P. · reseña en Google</cite>
+            </blockquote>
+          </div>
+          <div class="about__photos rv" style="--d:.1s">
+            <figure class="about__photo about__photo--a"><img src="images/barra.webp" width="800" height="1066" loading="lazy" decoding="async" alt="La barra del bar con el mostrador de pinchos y la pared de granos de café al fondo"></figure>
+            <figure class="about__photo about__photo--b"><img src="images/terraza.webp" width="900" height="676" loading="lazy" decoding="async" alt="Dos cañas de cerveza Ámbar y un pincho sobre una mesa de la terraza"></figure>
+            <svg class="deco twinkle" aria-hidden="true"><use href="#i-star"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= OPINIONES ================= -->
+      <section class="section wrap" id="opiniones" aria-labelledby="rev-title" style="padding-top:0">
+        <div class="section__head rv">
+          <div>
+            <p class="eyebrow"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>Opiniones</p>
+            <h2 class="section__title" id="rev-title">Lo dicen <em>los vecinos.</em></h2>
+          </div>
+          <div class="rating">
+            <p class="rating__num"><span data-rating>4,5</span><svg class="star" aria-hidden="true"><use href="#i-star"/></svg></p>
+            <p class="rating__sub">en Google<br><span data-rating-count>158</span> reseñas</p>
+          </div>
+        </div>
+        <div class="carousel" data-carousel tabindex="0" role="region" aria-label="Reseñas de clientes"></div>
+        <div class="carousel__nav">
+          <button class="round" type="button" data-car-prev aria-label="Reseñas anteriores"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+          <button class="round" type="button" data-car-next aria-label="Reseñas siguientes"><svg aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </section>
+
+      <!-- ================= HORARIO Y UBICACIÓN ================= -->
+      <section class="section wrap" id="horario" aria-labelledby="place-title" style="padding-top:0">
+        <div class="section__head rv">
+          <div>
+            <p class="eyebrow"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>Horario y ubicación</p>
+            <h2 class="section__title" id="place-title">Te esperamos <em>en el Actur.</em></h2>
+          </div>
+        </div>
+        <div class="place">
+          <article class="card rv">
+            <h3>Horario</h3>
+            <p class="open" data-open><i></i><span>Comprobando…</span></p>
+            <ul class="hours" data-hours></ul>
+          </article>
+          <article class="card card--red rv" style="--d:.08s">
+            <h3>Dónde estamos</h3>
+            <address class="addr"><span data-bar-text="address">C. de Pablo Ruiz Picasso, 51, 50018 Zaragoza</span><br><span data-bar-text="area">Actur, cerca de Grancasa</span></address>
+            <p class="card__note">Aparcar por la zona es difícil, mejor sal con tiempo.</p>
+            <div class="map" aria-hidden="true"><svg class="map__pin"><use href="#i-pin"/></svg></div>
+            <a class="btn btn--gold" href="#" data-bar-href="maps" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= CONTACTO ================= -->
+      <section class="section wrap" id="contacto" aria-labelledby="contact-title" style="padding-top:0">
+        <div class="contact">
+          <div class="rv">
+            <p class="eyebrow"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg>Contacto</p>
+            <h2 class="section__title" id="contact-title">Encargos para llevar <em>o reservas de grupo.</em></h2>
+            <p class="contact__text">Cuéntanos qué necesitas y te llamamos. Si lo prefieres, llama directamente al <a href="tel:+34976000000" data-bar-href="phone"><span data-bar-text="phone">976 00 00 00</span></a>.</p>
+          </div>
+
+          <form class="form rv" id="contact-form" novalidate style="--d:.08s">
+            <div class="field" data-field>
+              <label for="f-name">Nombre</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+              <p class="field__err" role="alert">Escribe tu nombre.</p>
+            </div>
+            <div class="field" data-field>
+              <label for="f-phone">Teléfono</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+              <p class="field__err" role="alert">Escribe un teléfono de contacto (9 cifras).</p>
+            </div>
+            <div class="field" data-field>
+              <label for="f-msg">Tu encargo o reserva</label>
+              <textarea id="f-msg" name="message" required placeholder="Por ejemplo: una tortilla entera para el sábado, o mesa para 8 el domingo."></textarea>
+              <p class="field__err" role="alert">Cuéntanos qué necesitas.</p>
+            </div>
+            <!-- Honeypot: hidden from people, bots fill it in and get ignored -->
+            <div class="hp" aria-hidden="true"><label>No rellenar <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <label class="toggle" data-consent>
+              <span>Acepto la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a> y que el bar use mis datos para contestarme.</span>
+              <span class="switch"><input type="checkbox" name="consent" role="switch" required><span class="switch__track"></span><span class="switch__thumb"></span></span>
+            </label>
+
+            <div class="form__row">
+              <button class="btn" type="submit" data-state="idle" data-submit>
+                <span class="btn__ic" aria-hidden="true">
+                  <span class="state state--idle"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                  <span class="state state--load"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg></span>
+                  <span class="state state--done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                </span>
+                <span data-submit-label>Enviar</span>
+              </button>
+              <p class="form__status" role="status" data-status></p>
+            </div>
+            <div class="demo-box" data-demo aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="wrap footer__grid">
+        <div>
+          <p class="footer__brand">Bar Picasso 51.<svg class="star" aria-hidden="true"><use href="#i-star"/></svg></p>
+          <p class="footer__tag">Bar de barrio en el Actur. Desayunos, tapas y raciones caseras.</p>
+        </div>
+        <div>
+          <h3>Visítanos</h3>
+          <address><span data-bar-text="address">C. de Pablo Ruiz Picasso, 51, 50018 Zaragoza</span></address>
+          <a href="#" data-bar-href="maps" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
+        </div>
+        <div>
+          <h3>Horario</h3>
+          <ul class="footer__hours" data-footer-hours></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="tel:+34976000000" data-bar-href="phone"><span data-bar-text="phone">976 00 00 00</span></a></li>
+            <li><a href="#contacto">Encargos y reservas</a></li>
+            <li><a href="#carta">La carta</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer__bottom">
+        <p>© <span data-year>2026</span> Bar Picasso 51 · Zaragoza · Web de demostración</p>
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="legal.html#aviso-legal">Aviso legal</a>
+          <a href="legal.html#privacidad">Privacidad</a>
+          <a href="legal.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
