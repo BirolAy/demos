@@ -1,0 +1,54 @@
+:root{
+  --bg:#0a0a0c; --panel:#131317; --line:#222228; --text:#ececf1; --mute:#8b8b98; --acc:#a78bfa;
+  --f:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+
+/* ---- top tabs ---- */
+#nav{position:sticky;top:0;z-index:100;display:flex;gap:4px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;
+  background:rgba(10,10,12,.78);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+#nav::-webkit-scrollbar{display:none}
+#nav a{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px;
+  transition:color .2s,background .2s,transform .15s}
+#nav a span{font-size:11px;font-weight:600;padding:1px 6px;border-radius:99px;background:#1d1d23;color:var(--mute)}
+#nav a:hover{color:var(--text);background:#18181d}
+#nav a:active{transform:scale(.95)}
+#nav a.on{background:var(--text);color:#0a0a0c}
+#nav a.on span{background:#0a0a0c;color:var(--text)}
+
+main{max-width:1240px;margin:0 auto;padding:26px 20px 100px}
+main h1{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+
+/* ---- one effect row: name + prompt left, demo right ---- */
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+@media (max-width:860px){.row{grid-template-columns:1fr;gap:16px}}
+.num{font:600 12px ui-monospace,Consolas,monospace;color:var(--mute)}
+.info h2{margin:2px 0 12px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.info textarea{width:100%;min-height:96px;resize:vertical;background:var(--panel);color:#d6d6de;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;transition:border-color .2s}
+.info textarea:focus{outline:none;border-color:var(--acc)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btn{font:600 13px var(--f);padding:9px 14px;border-radius:10px;border:1px solid transparent;background:var(--text);color:#0a0a0c;cursor:pointer;transition:transform .12s,background .2s,opacity .2s}
+.btn:hover{opacity:.9}
+.btn:active{transform:scale(.95)}
+.btn.done{background:#4ade80}
+.btn.ghost{background:transparent;color:var(--mute);border-color:var(--line)}
+.btn.ghost:hover{color:var(--text);border-color:#3a3a44}
+.btn:focus-visible,#nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ---- the demo box ---- */
+.demo{position:relative;height:300px;border-radius:18px;overflow:hidden;background:#0e0e12;border:1px solid var(--line);isolation:isolate;
+  font-family:var(--f);color:var(--text);user-select:none;-webkit-user-select:none}
+.demo button{font-family:var(--f);cursor:pointer}
+.demo .fill{position:absolute;inset:0;width:100%;height:100%;display:block}
+.demo .center{position:absolute;inset:0;display:grid;place-items:center}
+.demo .hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:30;pointer-events:none;white-space:nowrap;
+  font:500 12px var(--f);color:rgba(255,255,255,.7);background:rgba(0,0,0,.45);padding:4px 11px;border-radius:99px;backdrop-filter:blur(6px)}
+.demo .lbl{color:var(--mute);font:500 14px var(--f);text-align:center;padding:20px}
+.demo .err{color:#f87171;z-index:50}
+.demo .sc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a44 transparent}
+.demo .ph{height:64px;border-radius:12px;background:#17171c;margin:12px 16px}
+.demo .ph:nth-child(3n){height:110px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
